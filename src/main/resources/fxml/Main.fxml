@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.MainCtrl">
+   <top>
+      <MenuBar>
+         <menus>
+            <Menu mnemonicParsing="false" text="系统管理">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#onUserManageClick" text="用户管理" />
+                  <MenuItem mnemonicParsing="false" onAction="#onRoleManageClick" text="角色管理" />
+                  <MenuItem mnemonicParsing="false" onAction="#onPermissionManageClick" text="权限管理" />
+                  <SeparatorMenuItem mnemonicParsing="false" />
+                  <MenuItem mnemonicParsing="false" onAction="#onLogoutClick" text="退出登录" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Selenium工具">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#onSeleniumRunClick" text="运行脚本" />
+                  <MenuItem mnemonicParsing="false" onAction="#onSeleniumTestClick" text="测试示例" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="帮助">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="关于" />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <VBox spacing="20.0" style="-fx-padding: 20;">
+         <children>
+            <Label text="欢迎使用系统管理平台" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+            <Label fx:id="lblUserInfo" text="当前用户：未登录" />
+            <Separator />
+            <HBox spacing="10.0">
+               <children>
+                  <Button fx:id="btnAlert" mnemonicParsing="false" onAction="#onBtnAlertClick" text="提示框" styleClass="btn btn-info" />
+                  <Button fx:id="btnChooseFile" mnemonicParsing="false" onAction="#onBtnChooseFileClick" text="选择文件" styleClass="btn btn-success" />
+                  <Button fx:id="btnSeleniumTest" mnemonicParsing="false" onAction="#onSeleniumTestClick" text="Selenium测试" styleClass="btn btn-warning" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

@@ -1,0 +1,65 @@
+javafx:
+  title: 系统管理平台
+  appicons: /icon/icon.png
+  stage:
+    width: 1024
+    height: 768
+#    style: DECORATED  # javafx.stage.StageStyle [DECORATED, UNDECORATED, TRANSPARENT, UTILITY, UNIFIED]
+#    resizable: false
+
+# ========== 数据库配置 ==========
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/javafx_boot?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+
+# ========== MyBatis Plus 配置 ==========
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: io.javafxboot.entity
+
+# ========== Selenium 配置 ==========
+selenium:
+  # 浏览器类型: chrome, firefox, edge
+  browser-type: chrome
+  # 是否无头模式（后台运行，不显示浏览器窗口）
+  headless: false
+  # 隐式等待时间（秒）
+  implicit-wait: 10
+  # 页面加载超时时间（秒）
+  page-load-timeout: 30
+  # 驱动路径（如果使用本地驱动，留空则自动下载）
+  driver-path:
+  # 窗口大小
+  window-size: 1920,1080
+
+# ========== 应用配置 ==========
+app:
+  # JWT Token 密钥
+  jwt-secret: qW5jb2RlZFN0cmluZ09mNDJDaGFyU2VjdXJpdHlLZXlGb3JIUzI1Ng==
+  # Token 过期时间（小时）
+  jwt-expiration: 24
+  # 是否启用登录验证（true-需要登录，false-跳过登录直接进入主界面）
+  enable-auth: false

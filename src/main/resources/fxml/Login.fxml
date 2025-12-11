@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.LoginCtrl">
+   <children>
+      <VBox alignment="CENTER" layoutX="50.0" layoutY="50.0" spacing="20.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="50.0">
+         <children>
+            <Label text="系统登录" textAlignment="CENTER" styleClass="h1">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            
+            <VBox spacing="15.0" styleClass="form-group">
+               <children>
+                  <Label text="用户名：" />
+                  <TextField fx:id="txtUsername" promptText="请输入用户名" styleClass="form-control" />
+                  
+                  <Label text="密码：" />
+                  <PasswordField fx:id="txtPassword" promptText="请输入密码" styleClass="form-control" />
+                  
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <CheckBox fx:id="chkRemember" text="记住我" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink fx:id="linkForgot" text="忘记密码？" />
+                     </children>
+                  </HBox>
+                  
+                  <Button fx:id="btnLogin" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="40.0" prefWidth="400.0" text="登录" styleClass="btn btn-primary btn-lg" />
+                  
+                  <Label fx:id="lblMessage" textFill="#ff0000" visible="false" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
+
