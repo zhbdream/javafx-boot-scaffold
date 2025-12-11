@@ -342,7 +342,7 @@ mvn javafx:jfxnative
 - [JavaFX](https://openjfx.io/) - UI 框架
 - [MyBatis Plus](https://baomidou.com/) - ORM 框架
 - [Selenium](https://www.selenium.dev/) - 浏览器自动化
-- [springboot-javafx-support](https://github.com/roskenet/springboot-javafx-support) - JavaFX 与 Spring Boot 集成
+- [javafx-support](https://gitee.com/westinyang/javafx-boot.git) - JavaFX 与 Spring Boot 集成
 
 ## 📞 联系方式
 
