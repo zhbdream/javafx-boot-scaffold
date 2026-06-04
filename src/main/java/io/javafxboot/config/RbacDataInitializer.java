@@ -41,6 +41,7 @@ public class RbacDataInitializer implements ApplicationRunner {
         ensurePermission("CODE_GEN", "代码生成", "/devtools/codegen", "codegen", 5);
         ensurePermission("DB_BROWSER", "数据库浏览器", "/devtools/db-browser", "database", 6);
         ensureRootPermission("TOOLBOX", "工具箱", "/toolbox", "toolbox", 3);
+        ensureRootPermission("SSH_OPS", "运维中心", "/ops/ssh", "server", 5);
     }
 
     private void ensureRootPermission(String code, String name, String path, String icon, int sortOrder) {

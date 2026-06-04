@@ -350,6 +350,11 @@ public final class DialogHelper {
         return Optional.empty();
     }
 
+    public static Optional<Boolean> showForm(Window owner, String title, String subtitle,
+                                             VBox body, java.util.function.Supplier<Boolean> validator) {
+        return showCustomForm(owner, title, subtitle, body, validator::get);
+    }
+
     private static Optional<Boolean> showCustomForm(Window owner, String title, String subtitle,
                                                     VBox body, Validator validator) {
         Stage stage = new Stage(StageStyle.UNDECORATED);

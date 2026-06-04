@@ -16,6 +16,7 @@ import io.javafxboot.view.OperateLogManageView;
 import io.javafxboot.view.PermissionManageView;
 import io.javafxboot.view.RoleManageView;
 import io.javafxboot.view.ThemeSettingsView;
+import io.javafxboot.view.SshOpsView;
 import io.javafxboot.view.ToolboxView;
 import io.javafxboot.view.UserManageView;
 import de.felixroske.jfxsupport.FXMLController;
@@ -89,6 +90,10 @@ public class MainCtrl implements Initializable {
     @FXML
     private MenuItem menuSeleniumTest;
     @FXML
+    private Menu menuOps;
+    @FXML
+    private MenuItem menuSshOps;
+    @FXML
     private VBox cardUserManage;
     @FXML
     private VBox cardOperateLog;
@@ -100,6 +105,8 @@ public class MainCtrl implements Initializable {
     private VBox cardDbBrowser;
     @FXML
     private VBox cardToolbox;
+    @FXML
+    private VBox cardSshOps;
     @FXML
     private Button btnOperateLog;
     @FXML
@@ -147,8 +154,12 @@ public class MainCtrl implements Initializable {
         setMenuItemVisible(menuCodegen, "CODE_GEN");
         setMenuItemVisible(menuDbBrowser, "DB_BROWSER");
         setMenuItemVisible(menuToolboxOpen, "TOOLBOX");
+        setMenuItemVisible(menuSshOps, "SSH_OPS");
         if (menuToolbox != null) {
             menuToolbox.setVisible(permissionInterceptor.hasPermission("TOOLBOX"));
+        }
+        if (menuOps != null) {
+            menuOps.setVisible(permissionInterceptor.hasPermission("SSH_OPS"));
         }
         if (menuDevTools != null) {
             menuDevTools.setVisible(permissionInterceptor.hasPermission("CODE_GEN")
@@ -168,6 +179,7 @@ public class MainCtrl implements Initializable {
         setNodeVisible(cardFileTool, true);
         setNodeVisible(cardDbBrowser, "DB_BROWSER");
         setNodeVisible(cardToolbox, "TOOLBOX");
+        setNodeVisible(cardSshOps, "SSH_OPS");
 
         if (btnOperateLog != null) {
             boolean showLog = permissionInterceptor.hasPermission("OPERATE_LOG");
@@ -344,6 +356,17 @@ public class MainCtrl implements Initializable {
 
     public void onToolboxCardClick(MouseEvent event) {
         onToolboxClick(null);
+    }
+
+    public void onSshOpsClick(ActionEvent actionEvent) {
+        if (!permissionInterceptor.checkPermission("SSH_OPS")) {
+            return;
+        }
+        ViewNavigator.show(SshOpsView.class);
+    }
+
+    public void onSshOpsCardClick(MouseEvent event) {
+        onSshOpsClick(null);
     }
 
     public void onThemeSettingsClick(ActionEvent actionEvent) {

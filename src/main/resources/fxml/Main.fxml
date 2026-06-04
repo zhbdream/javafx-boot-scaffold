@@ -51,6 +51,11 @@
                         <MenuItem fx:id="menuSeleniumTest" mnemonicParsing="false" onAction="#onSeleniumTestClick" text="测试示例" />
                      </items>
                   </Menu>
+                  <Menu fx:id="menuOps" mnemonicParsing="false" text="运维工具">
+                     <items>
+                        <MenuItem fx:id="menuSshOps" mnemonicParsing="false" onAction="#onSshOpsClick" text="运维中心" />
+                     </items>
+                  </Menu>
                   <Menu mnemonicParsing="false" text="帮助">
                      <items>
                         <MenuItem mnemonicParsing="false" onAction="#onThemeSettingsClick" text="主题与外观" />
@@ -115,6 +120,13 @@
                         <Label styleClass="action-card-icon" text="🧰" />
                         <Label styleClass="action-card-title" text="工具箱" />
                         <Label styleClass="action-card-desc" text="JSON · API · 编码 · 二维码" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="cardSshOps" alignment="CENTER_LEFT" onMouseClicked="#onSshOpsCardClick" spacing="6.0" styleClass="action-card card-accent-info">
+                     <children>
+                        <Label styleClass="action-card-icon" text="🖥" />
+                        <Label styleClass="action-card-title" text="运维中心" />
+                        <Label styleClass="action-card-desc" text="SSH · 批量命令 · 监控" />
                      </children>
                   </VBox>
                   <VBox fx:id="cardTheme" alignment="CENTER_LEFT" onMouseClicked="#onThemeCardClick" spacing="6.0" styleClass="action-card card-accent-warning">

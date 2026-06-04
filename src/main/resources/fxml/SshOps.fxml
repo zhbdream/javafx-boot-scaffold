@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="768.0" prefWidth="1024.0" styleClass="manage-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.SshOpsCtrl">
+   <top>
+      <VBox spacing="0.0">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="breadcrumb" text="运维工具 / 运维中心" />
+            <VBox spacing="14.0" styleClass="manage-toolbar">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="manage-title" text="运维中心" />
+                        <Label styleClass="manage-subtitle" text="服务器分组 · SSH 终端 · 批量命令 · 资源监控 · 端口检测" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onBack" text="← 返回主页" styleClass="btn btn-default" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets bottom="16.0" left="20.0" right="20.0" top="0.0" />
+         </padding>
+         <tabs>
+            <Tab text="服务器管理">
+               <content>
+                  <VBox spacing="12.0">
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox spacing="12.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <VBox prefWidth="260.0" spacing="8.0">
+                                 <children>
+                                    <Label text="服务器分组" />
+                                    <HBox spacing="8.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#onAddGroup" text="新增" styleClass="btn btn-primary" />
+                                          <Button mnemonicParsing="false" onAction="#onEditGroup" text="编辑" styleClass="btn btn-default" />
+                                          <Button mnemonicParsing="false" onAction="#onDeleteGroup" text="删除" styleClass="btn btn-warning" />
+                                       </children>
+                                    </HBox>
+                                    <TableView fx:id="tblGroups" prefHeight="200.0" styleClass="manage-table-wrap" VBox.vgrow="ALWAYS">
+                                       <columns>
+                                          <TableColumn fx:id="colGroupName" prefWidth="140.0" text="分组名称" />
+                                          <TableColumn fx:id="colGroupStatus" prefWidth="80.0" text="状态" />
+                                       </columns>
+                                    </TableView>
+                                 </children>
+                              </VBox>
+                              <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                       <children>
+                                          <Label text="服务器列表" />
+                                          <TextField fx:id="txtServerKeyword" promptText="搜索名称/主机/用户" styleClass="form-control" />
+                                          <Button mnemonicParsing="false" onAction="#onSearchServers" text="搜索" styleClass="btn btn-primary" />
+                                          <Button mnemonicParsing="false" onAction="#onAddServer" text="新增" styleClass="btn btn-success" />
+                                          <Button mnemonicParsing="false" onAction="#onEditServer" text="编辑" styleClass="btn btn-default" />
+                                          <Button mnemonicParsing="false" onAction="#onDeleteServer" text="删除" styleClass="btn btn-warning" />
+                                          <Button mnemonicParsing="false" onAction="#onTestConnection" text="测试连接" styleClass="btn btn-info" />
+                                       </children>
+                                    </HBox>
+                                    <TableView fx:id="tblServers" styleClass="manage-table-wrap" VBox.vgrow="ALWAYS">
+                                       <columns>
+                                          <TableColumn fx:id="colServerName" prefWidth="120.0" text="名称" />
+                                          <TableColumn fx:id="colServerGroup" prefWidth="100.0" text="分组" />
+                                          <TableColumn fx:id="colServerHost" prefWidth="140.0" text="主机" />
+                                          <TableColumn fx:id="colServerPort" prefWidth="60.0" text="端口" />
+                                          <TableColumn fx:id="colServerUser" prefWidth="90.0" text="用户" />
+                                          <TableColumn fx:id="colServerAuth" prefWidth="80.0" text="认证" />
+                                          <TableColumn fx:id="colServerStatus" prefWidth="70.0" text="状态" />
+                                       </columns>
+                                    </TableView>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="SSH 终端">
+               <content>
+                  <VBox spacing="8.0">
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <Label text="服务器" />
+                              <ComboBox fx:id="cmbTerminalServer" prefWidth="260.0" promptText="选择服务器" />
+                              <Button mnemonicParsing="false" onAction="#onNewTerminalTab" text="新建终端" styleClass="btn btn-primary" />
+                              <Button mnemonicParsing="false" onAction="#onCloseTerminalTab" text="关闭当前" styleClass="btn btn-default" />
+                           </children>
+                        </HBox>
+                        <TabPane fx:id="terminalTabPane" tabClosingPolicy="ALL_TABS" VBox.vgrow="ALWAYS" />
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="批量命令">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <ComboBox fx:id="cmbBatchGroup" prefWidth="180.0" promptText="按分组筛选" />
+                              <Button mnemonicParsing="false" onAction="#onBatchSelectAll" text="全选" styleClass="btn btn-default" />
+                              <Button mnemonicParsing="false" onAction="#onBatchSelectNone" text="全不选" styleClass="btn btn-default" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblBatchServers" prefHeight="180.0" styleClass="manage-table-wrap">
+                           <columns>
+                              <TableColumn fx:id="colBatchSelect" prefWidth="50.0" text="选" />
+                              <TableColumn fx:id="colBatchName" prefWidth="140.0" text="名称" />
+                              <TableColumn fx:id="colBatchHost" prefWidth="160.0" text="主机" />
+                              <TableColumn fx:id="colBatchUser" prefWidth="100.0" text="用户" />
+                           </columns>
+                        </TableView>
+                        <Label text="执行命令" />
+                        <TextArea fx:id="txtBatchCommand" prefRowCount="3" promptText="例如: systemctl status nginx" styleClass="form-control" wrapText="true" />
+                        <HBox spacing="8.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#onBatchExecute" text="批量执行" styleClass="btn btn-primary" />
+                              <Label fx:id="lblBatchStatus" text="" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblBatchResults" styleClass="manage-table-wrap" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colBatchResultServer" prefWidth="120.0" text="服务器" />
+                              <TableColumn fx:id="colBatchResultHost" prefWidth="140.0" text="主机" />
+                              <TableColumn fx:id="colBatchResultStatus" prefWidth="80.0" text="状态" />
+                              <TableColumn fx:id="colBatchResultCost" prefWidth="80.0" text="耗时(ms)" />
+                              <TableColumn fx:id="colBatchResultOutput" prefWidth="300.0" text="输出" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="资源监控">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <ComboBox fx:id="cmbMonitorGroup" prefWidth="180.0" promptText="按分组筛选" />
+                              <Button mnemonicParsing="false" onAction="#onMonitorSelectAll" text="全选" styleClass="btn btn-default" />
+                              <Button mnemonicParsing="false" onAction="#onMonitorRefresh" text="立即采集" styleClass="btn btn-primary" />
+                              <CheckBox fx:id="chkMonitorAuto" text="自动刷新" />
+                              <Spinner fx:id="spMonitorInterval" prefWidth="80.0" />
+                              <Label text="秒" />
+                              <Label fx:id="lblMonitorStatus" text="" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblMonitorServers" prefHeight="160.0" styleClass="manage-table-wrap">
+                           <columns>
+                              <TableColumn fx:id="colMonitorSelect" prefWidth="50.0" text="选" />
+                              <TableColumn fx:id="colMonitorName" prefWidth="140.0" text="名称" />
+                              <TableColumn fx:id="colMonitorHost" prefWidth="160.0" text="主机" />
+                           </columns>
+                        </TableView>
+                        <TableView fx:id="tblMonitorMetrics" styleClass="manage-table-wrap" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colMetricServer" prefWidth="120.0" text="服务器" />
+                              <TableColumn fx:id="colMetricHost" prefWidth="140.0" text="主机" />
+                              <TableColumn fx:id="colMetricCpu" prefWidth="80.0" text="CPU%" />
+                              <TableColumn fx:id="colMetricMem" prefWidth="120.0" text="内存" />
+                              <TableColumn fx:id="colMetricDisk" prefWidth="80.0" text="磁盘%" />
+                              <TableColumn fx:id="colMetricLoad" prefWidth="120.0" text="负载" />
+                              <TableColumn fx:id="colMetricDetail" prefWidth="220.0" text="磁盘详情" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="批量端口检测">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <ComboBox fx:id="cmbPortGroup" prefWidth="180.0" promptText="按分组筛选" />
+                              <Button mnemonicParsing="false" onAction="#onPortSelectAll" text="全选" styleClass="btn btn-default" />
+                              <Button mnemonicParsing="false" onAction="#onPortSelectNone" text="全不选" styleClass="btn btn-default" />
+                              <Label text="端口" />
+                              <TextField fx:id="txtPortList" prefWidth="240.0" promptText="80,443,3001 或 3000-3010" styleClass="form-control" text="3001" />
+                              <ComboBox fx:id="cmbPortPreset" prefWidth="120.0" promptText="常用端口" />
+                              <CheckBox fx:id="chkPortViaSsh" selected="true" text="经 SSH 检测" />
+                              <Button mnemonicParsing="false" onAction="#onPortScan" text="批量检测" styleClass="btn btn-primary" />
+                              <Label fx:id="lblPortStatus" text="" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tblPortServers" prefHeight="160.0" styleClass="manage-table-wrap">
+                           <columns>
+                              <TableColumn fx:id="colPortSelect" prefWidth="50.0" text="选" />
+                              <TableColumn fx:id="colPortName" prefWidth="140.0" text="名称" />
+                              <TableColumn fx:id="colPortHost" prefWidth="160.0" text="主机" />
+                           </columns>
+                        </TableView>
+                        <TableView fx:id="tblPortResults" styleClass="manage-table-wrap" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colPortResultServer" prefWidth="120.0" text="服务器" />
+                              <TableColumn fx:id="colPortResultHost" prefWidth="140.0" text="主机" />
+                              <TableColumn fx:id="colPortResultPort" prefWidth="70.0" text="端口" />
+                              <TableColumn fx:id="colPortResultOpen" prefWidth="80.0" text="状态" />
+                              <TableColumn fx:id="colPortResultDetail" prefWidth="260.0" text="详情" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

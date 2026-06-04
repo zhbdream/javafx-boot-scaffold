@@ -1,6 +1,8 @@
 -- H2 内存数据库初始化脚本（Demo 模式，兼容 MySQL 语法 MODE=MySQL）
 
 DROP TABLE IF EXISTS sys_operate_log;
+DROP TABLE IF EXISTS ssh_server;
+DROP TABLE IF EXISTS ssh_server_group;
 DROP TABLE IF EXISTS sys_role_permission;
 DROP TABLE IF EXISTS sys_user_role;
 DROP TABLE IF EXISTS sys_permission;
@@ -88,12 +90,13 @@ INSERT INTO sys_permission (permission_code, permission_name, permission_type, p
 ('DB_BROWSER', '数据库浏览器', 'MENU', 1, '/devtools/db-browser', 'database', 6, 1),
 ('TOOLBOX', '工具箱', 'MENU', 0, '/toolbox', 'toolbox', 3, 1),
 ('SELENIUM', 'Selenium工具', 'MENU', 0, '/selenium', 'selenium', 4, 1),
-('SELENIUM_RUN', '运行脚本', 'BUTTON', 9, '/selenium/run', NULL, 1, 1);
+('SELENIUM_RUN', '运行脚本', 'BUTTON', 9, '/selenium/run', NULL, 1, 1),
+('SSH_OPS', '运维中心', 'MENU', 0, '/ops/ssh', 'server', 5, 1);
 
 INSERT INTO sys_user_role (user_id, role_id) VALUES (1, 1);
 
 INSERT INTO sys_role_permission (role_id, permission_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 10);
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 10), (1, 11);
 
 CREATE TABLE sys_operate_log (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -115,3 +118,37 @@ CREATE TABLE sys_operate_log (
 CREATE INDEX idx_operate_log_user ON sys_operate_log(user_id);
 CREATE INDEX idx_operate_log_time ON sys_operate_log(operate_time);
 CREATE INDEX idx_operate_log_module ON sys_operate_log(module);
+
+CREATE TABLE ssh_server_group (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  group_name VARCHAR(100) NOT NULL,
+  description VARCHAR(255),
+  sort_order INT DEFAULT 0,
+  status TINYINT DEFAULT 1,
+  create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE UNIQUE INDEX uk_ssh_group_name ON ssh_server_group(group_name);
+
+CREATE TABLE ssh_server (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  group_id BIGINT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  host VARCHAR(255) NOT NULL,
+  port INT DEFAULT 22,
+  username VARCHAR(100) NOT NULL,
+  auth_type VARCHAR(20) DEFAULT 'PASSWORD',
+  password_enc CLOB,
+  private_key_enc CLOB,
+  passphrase_enc CLOB,
+  remark VARCHAR(255),
+  status TINYINT DEFAULT 1,
+  create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_ssh_server_group ON ssh_server(group_id);
+
+INSERT INTO ssh_server_group (group_name, description, sort_order, status) VALUES
+('默认分组', '示例分组，可在运维中心修改', 0, 1);

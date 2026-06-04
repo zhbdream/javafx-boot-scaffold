@@ -67,11 +67,18 @@ app:
   init-default-admin: true
   # 启动时补全 OPERATE_LOG 等缺失权限（旧库升级用）
   init-rbac-data: true
+  # 启动时自动创建 SSH 运维表（旧库升级用）
+  init-ssh-schema: true
   login:
     max-attempts: 5
     lock-minutes: 15
   session:
     timeout-minutes: 120
+  ssh:
+    # SSH 凭据 AES 加密密钥（生产环境请修改为随机字符串）
+    secret-key: javafx-boot-scaffold-ssh-key
+    connect-timeout-ms: 10000
+    command-timeout-ms: 30000
   theme:
     mode: dark  # 默认暗色；切换主题后会写入 ~/.javafx-boot-scaffold/theme.json
     material-style: true

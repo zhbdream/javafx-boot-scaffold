@@ -106,7 +106,8 @@ INSERT INTO `sys_permission` (`permission_code`, `permission_name`, `permission_
 ('DB_BROWSER', '数据库浏览器', 'MENU', 1, '/devtools/db-browser', 'database', 6, 1),
 ('TOOLBOX', '工具箱', 'MENU', 0, '/toolbox', 'toolbox', 3, 1),
 ('SELENIUM', 'Selenium工具', 'MENU', 0, '/selenium', 'selenium', 4, 1),
-('SELENIUM_RUN', '运行脚本', 'BUTTON', 9, '/selenium/run', NULL, 1, 1);
+('SELENIUM_RUN', '运行脚本', 'BUTTON', 9, '/selenium/run', NULL, 1, 1),
+('SSH_OPS', '运维中心', 'MENU', 0, '/ops/ssh', 'server', 5, 1);
 
 -- 管理员拥有所有角色
 INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES
@@ -114,7 +115,7 @@ INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES
 
 -- 管理员角色拥有所有权限
 INSERT INTO `sys_role_permission` (`role_id`, `permission_id`) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 10);
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 10), (1, 11);
 
 -- ========== 操作日志表 ==========
 DROP TABLE IF EXISTS `sys_operate_log`;
@@ -138,4 +139,43 @@ CREATE TABLE `sys_operate_log` (
   KEY `idx_operate_time` (`operate_time`),
   KEY `idx_module` (`module`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='操作日志表';
+
+-- ========== SSH 运维 ==========
+DROP TABLE IF EXISTS `ssh_server`;
+DROP TABLE IF EXISTS `ssh_server_group`;
+
+CREATE TABLE `ssh_server_group` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `group_name` varchar(100) NOT NULL COMMENT '分组名称',
+  `description` varchar(255) DEFAULT NULL COMMENT '描述',
+  `sort_order` int(11) DEFAULT '0' COMMENT '排序',
+  `status` tinyint(1) DEFAULT '1' COMMENT '状态：0-禁用，1-启用',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_group_name` (`group_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='SSH服务器分组';
+
+CREATE TABLE `ssh_server` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `group_id` bigint(20) NOT NULL COMMENT '分组ID',
+  `name` varchar(100) NOT NULL COMMENT '服务器名称',
+  `host` varchar(255) NOT NULL COMMENT '主机地址',
+  `port` int(11) DEFAULT '22' COMMENT 'SSH端口',
+  `username` varchar(100) NOT NULL COMMENT '用户名',
+  `auth_type` varchar(20) DEFAULT 'PASSWORD' COMMENT '认证方式：PASSWORD/KEY',
+  `password_enc` text COMMENT '加密密码',
+  `private_key_enc` text COMMENT '加密私钥',
+  `passphrase_enc` text COMMENT '加密私钥口令',
+  `remark` varchar(255) DEFAULT NULL COMMENT '备注',
+  `status` tinyint(1) DEFAULT '1' COMMENT '状态：0-禁用，1-启用',
+  `create_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_group_id` (`group_id`),
+  KEY `idx_host` (`host`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='SSH服务器';
+
+INSERT INTO `ssh_server_group` (`group_name`, `description`, `sort_order`, `status`) VALUES
+('默认分组', '示例分组，可在运维中心修改', 0, 1);
 

@@ -5,7 +5,7 @@
 ![Java](https://img.shields.io/badge/Java-1.8-orange.svg)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7.18-brightgreen.svg)
 ![JavaFX](https://img.shields.io/badge/JavaFX-8-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
+![License](https://img.shields.io/badge/License-Apache--2.0-green.svg)
 ![Gitee](https://img.shields.io/badge/Gitee-zhbdream%2Fjavafx--boot--scaffold-red.svg)
 
 **一个基于 JavaFX + Spring Boot 的桌面应用脚手架项目，集成常用功能模块，开箱即用**
@@ -18,12 +18,13 @@
 
 ## 📖 项目简介
 
-`JavaFX Boot Scaffold` 是一个企业级 JavaFX 桌面应用脚手架项目，基于 Spring Boot 框架构建，集成了用户权限管理、Selenium 自动化测试、操作日志记录、全局异常处理等常用功能模块。项目采用标准的 MVC 架构，代码结构清晰，注释完善，适合作为桌面应用开发的基础框架。
+`JavaFX Boot Scaffold` 是基于 **JavaFX + Spring Boot** 的企业级桌面应用脚手架，集成 RBAC 权限、代码生成器、数据库浏览器、开发者工具箱、**SSH 运维中心**、Selenium 自动化、操作日志与主题系统，支持 H2 Demo 零配置启动，适合快速搭建 JavaFX 桌面管理应用。
 
 ### ✨ 核心特性
 
 - 🎨 **现代化 UI 设计**：默认暗色科技风，支持亮/暗/自定义配色与 Material 风格
 - 🔐 **完整的权限系统**：用户、角色、权限三级权限管理，支持细粒度权限控制
+- 🖥 **SSH 运维中心**：服务器分组、多标签 SSH 终端、批量命令、资源监控、批量端口检测
 - 🤖 **Selenium 自动化集成**：内置 Selenium WebDriver，支持浏览器自动化操作
 - 📝 **操作日志记录**：基于 AOP 的操作日志记录，支持异步保存
 - ⚡ **全局异常处理**：统一的异常处理机制，优雅的错误提示
@@ -53,6 +54,18 @@
 
 ![工具箱](docs/images/toolbox.png)
 
+### 用户 / 角色 / 权限管理
+
+![用户管理](docs/images/用户管理.png)
+
+![角色管理](docs/images/角色管理.png)
+
+![权限管理](docs/images/权限管理.png)
+
+### SSH 运维中心
+
+![SSH 运维中心](docs/images/ssh运维中心.png)
+
 | 页面 | 状态 | 文件 |
 |------|------|------|
 | 主控制台 | ✅ | `dashboard.png` |
@@ -60,9 +73,11 @@
 | 代码生成器 | ✅ | `codegen.png` |
 | 数据库浏览器 | ✅ | `db-browser.png` |
 | 工具箱 | ✅ | `toolbox.png` |
-| 用户管理 | 待补充 | `user-manage.png` |
+| 用户管理 | ✅ | `用户管理.png` |
+| 角色管理 | ✅ | `角色管理.png` |
+| 权限管理 | ✅ | `权限管理.png` |
+| SSH 运维中心 | ✅ | `ssh运维中心.png` |
 | 操作日志 | 待补充 | `operate-log.png` |
-| 角色/权限 | 待补充 | `rbac.png` |
 | 主题设置 | 待补充 | `theme.png` |
 
 ## 🛠️ 技术栈
@@ -74,6 +89,7 @@
 | MyBatis Plus | 3.5.7 | ORM 框架 |
 | MySQL / H2 | 5.7+ / 内存库 | 生产用 MySQL；Demo 模式用 H2 |
 | Selenium | 4.10.0 | 浏览器自动化（Java 8 最高兼容 4.10.x） |
+| JSch | 0.2.16 | SSH 连接与远程命令执行 |
 | Hutool | 5.8.26 | 工具库 |
 | FreeMarker | - | 代码生成器模板引擎 |
 | ZXing / OpenCC4j | - | 工具箱二维码、简繁转换 |
@@ -130,7 +146,14 @@
 - ✅ **代码生成器**：JDBC 读表元数据，FreeMarker 生成 Entity / Mapper / Service / Ctrl / FXML
 - ✅ **数据库浏览器**：任意表分页查询、通用 CRUD、数值/日期列统计
 - ✅ **工具箱**：JSON 可视化、API 测试、编码加密、二维码生成/解析
-- ✅ **权限自动补全**：`RbacDataInitializer` 为旧库补全 `CODE_GEN`、`DB_BROWSER`、`TOOLBOX` 等权限
+- ✅ **权限自动补全**：`RbacDataInitializer` 为旧库补全 `CODE_GEN`、`DB_BROWSER`、`TOOLBOX`、`SSH_OPS` 等权限
+
+### 7. SSH 运维中心
+- ✅ **服务器分组管理**：分组 CRUD，SSH 密码/私钥 AES 加密存储
+- ✅ **多标签 SSH 终端**：PTY Shell 连接，支持多会话并行
+- ✅ **批量命令执行**：多机并行执行，结果汇总展示
+- ✅ **资源监控**：CPU / 内存 / 磁盘 / 负载采集
+- ✅ **批量端口检测**：支持 `80,443,3001` 与 `3000-3010` 端口范围，经 SSH 或 TCP 检测
 
 ## 🚀 快速开始
 
@@ -160,15 +183,11 @@ mysql -u root -p < src/main/resources/db/schema.sql
 
 或者手动执行 SQL 文件中的语句。
 
-> **已有数据库升级**：若之前已执行过旧版 schema，启动时 `RbacDataInitializer`（`app.init-rbac-data: true`）会自动补全缺失权限；也可手动执行：
-> ```sql
-> INSERT INTO sys_permission (permission_code, permission_name, permission_type, parent_id, path, icon, sort_order, status)
-> VALUES ('CODE_GEN', '代码生成', 'MENU', 1, '/devtools/codegen', 'codegen', 5, 1),
->        ('DB_BROWSER', '数据库浏览器', 'MENU', 1, '/devtools/db-browser', 'database', 6, 1),
->        ('TOOLBOX', '工具箱', 'MENU', 0, '/toolbox', 'toolbox', 50, 1);
-> INSERT INTO sys_role_permission (role_id, permission_id)
-> SELECT 1, id FROM sys_permission WHERE permission_code IN ('CODE_GEN', 'DB_BROWSER', 'TOOLBOX');
-> ```
+> **已有数据库升级**：若之前已执行过旧版 schema，启动时自动补全：
+> - `RbacDataInitializer`（`app.init-rbac-data: true`）补全缺失权限
+> - `SshSchemaInitializer`（`app.init-ssh-schema: true`）创建 SSH 运维表
+>
+> 也可手动执行 `src/main/resources/db/migration-ssh.sql`
 
 #### 2b. 零配置 Demo 模式（推荐新手体验）
 
@@ -246,6 +265,7 @@ mvn javafx:run
 | 代码生成器 | ✅ 已实现 | 选表生成 Entity~FXML 全套代码 |
 | 数据库浏览器 | ✅ 已实现 | 分页查表、通用 CRUD、列统计 |
 | 工具箱 | ✅ 已实现 | JSON/API/编码加密/二维码 |
+| SSH 运维中心 | ✅ 已实现 | 分组/终端/批量命令/监控/端口检测 |
 | UI 主题系统 | ✅ 已实现 | 亮/暗/自定义配色、Material 风格、HiDPI |
 
 ## 🎨 主题与外观
@@ -300,6 +320,27 @@ mvn javafx:run
 3. 「统计」页面对数值列求和/均值、日期列最早/最晚等
 4. 旧库缺权限时由 `RbacDataInitializer` 自动补全
 
+## 🖥 SSH 运维中心
+
+菜单：**运维工具 → 运维中心**（权限码 `SSH_OPS`）
+
+| 标签页 | 功能 |
+|--------|------|
+| 服务器管理 | 分组 CRUD、服务器 CRUD、连接测试；凭据 AES 加密存储 |
+| SSH 终端 | 多标签 Shell，选择服务器后「新建终端」 |
+| 批量命令 | 多机勾选，并行执行命令，结果表格汇总 |
+| 资源监控 | CPU / 内存 / 磁盘 / 负载，支持定时自动刷新 |
+| 批量端口检测 | `80,443,3001` 或 `3000-3010`，经 SSH 或 TCP 批量扫描 |
+
+```yaml
+app:
+  init-ssh-schema: true   # 旧库自动创建 ssh_server / ssh_server_group 表
+  ssh:
+    secret-key: your-random-key   # SSH 凭据加密密钥，生产环境请修改
+    connect-timeout-ms: 10000
+    command-timeout-ms: 30000
+```
+
 ## 📁 项目结构
 
 ```
@@ -314,6 +355,7 @@ javafx-boot-scaffold/
 │   │   │       ├── config/              # 配置类（含 theme/ 主题系统）
 │   │   │       ├── ctrl/                # 控制器
 │   │   │       ├── dbbrowser/           # 数据库浏览器
+│   │   │       ├── ssh/                 # SSH 运维（连接、监控、端口检测）
 │   │   │       ├── toolbox/             # 工具箱（JSON/API/编码/二维码）
 │   │   │       ├── entity/              # 实体类
 │   │   │       ├── exception/           # 异常类
@@ -513,7 +555,7 @@ mvn javafx:jfxnative
 
 ## 📄 许可证
 
-本项目采用 [MIT](LICENSE) 许可证。
+本项目采用 [Apache-2.0](LICENSE) 许可证。
 
 ## 👥 作者
 
