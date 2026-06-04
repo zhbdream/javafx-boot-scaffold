@@ -9,8 +9,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Selenium 综合工具类
@@ -26,6 +26,10 @@ public class SeleniumUtil {
     @Autowired
     @org.springframework.context.annotation.Lazy
     private org.openqa.selenium.WebDriver webDriver;
+
+    private WebDriverWait createWait(int timeoutSeconds) {
+        return new WebDriverWait(webDriver, Duration.ofSeconds(timeoutSeconds));
+    }
     
     /**
      * 打开URL
@@ -236,7 +240,7 @@ public class SeleniumUtil {
      * 等待元素可见
      */
     public WebElement waitForVisible(By by, int timeoutSeconds) {
-        WebDriverWait wait = new WebDriverWait(webDriver, timeoutSeconds);
+        WebDriverWait wait = createWait(timeoutSeconds);
         return wait.until(ExpectedConditions.visibilityOfElementLocated(by));
     }
     
@@ -244,7 +248,7 @@ public class SeleniumUtil {
      * 等待元素可点击
      */
     public WebElement waitForClickable(By by, int timeoutSeconds) {
-        WebDriverWait wait = new WebDriverWait(webDriver, timeoutSeconds);
+        WebDriverWait wait = createWait(timeoutSeconds);
         return wait.until(ExpectedConditions.elementToBeClickable(by));
     }
     
@@ -252,7 +256,7 @@ public class SeleniumUtil {
      * 等待元素存在（不一定可见）
      */
     public WebElement waitForPresent(By by, int timeoutSeconds) {
-        WebDriverWait wait = new WebDriverWait(webDriver, timeoutSeconds);
+        WebDriverWait wait = createWait(timeoutSeconds);
         return wait.until(ExpectedConditions.presenceOfElementLocated(by));
     }
     
@@ -260,7 +264,7 @@ public class SeleniumUtil {
      * 等待元素消失
      */
     public boolean waitForInvisible(By by, int timeoutSeconds) {
-        WebDriverWait wait = new WebDriverWait(webDriver, timeoutSeconds);
+        WebDriverWait wait = createWait(timeoutSeconds);
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(by));
     }
     
@@ -268,7 +272,7 @@ public class SeleniumUtil {
      * 等待页面标题包含指定文本
      */
     public boolean waitForTitleContains(String title, int timeoutSeconds) {
-        WebDriverWait wait = new WebDriverWait(webDriver, timeoutSeconds);
+        WebDriverWait wait = createWait(timeoutSeconds);
         return wait.until(ExpectedConditions.titleContains(title));
     }
     
@@ -276,7 +280,7 @@ public class SeleniumUtil {
      * 等待URL包含指定文本
      */
     public boolean waitForUrlContains(String url, int timeoutSeconds) {
-        WebDriverWait wait = new WebDriverWait(webDriver, timeoutSeconds);
+        WebDriverWait wait = createWait(timeoutSeconds);
         return wait.until(ExpectedConditions.urlContains(url));
     }
     
@@ -420,7 +424,7 @@ public class SeleniumUtil {
      * 设置隐式等待时间
      */
     public void setImplicitWait(int seconds) {
-        webDriver.manage().timeouts().implicitlyWait(seconds, TimeUnit.SECONDS);
+        webDriver.manage().timeouts().implicitlyWait(Duration.ofSeconds(seconds));
         log.debug("设置隐式等待时间: {}秒", seconds);
     }
     

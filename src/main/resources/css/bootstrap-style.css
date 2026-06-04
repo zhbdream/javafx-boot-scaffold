@@ -1,308 +1,198 @@
 /* ========================================
-   Bootstrap 风格样式表 (兼容 Java 8)
+   全局深色科技风主题 (Java 8 兼容)
+   文字对比度优化版
    ======================================== */
 
-/* ========== 按钮样式 ========== */
-.btn {
-    -fx-padding: 6px 12px;
-    -fx-font-size: 14px;
-    -fx-font-weight: normal;
-    -fx-line-spacing: 1.5;
-    -fx-text-alignment: center;
+.root, .app-root, .login-root, .manage-root {
+    -fx-font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+    -fx-background-color: #0b1120;
+    -fx-base: #1e293b;
+    -fx-background: #0b1120;
+    -fx-text-fill: #e2e8f0;
+    -fx-text-base-color: #e2e8f0;
+}
+
+.root .label, .login-root .label, .manage-root .label, .app-root .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.button.btn, .btn {
+    -fx-padding: 8 18 8 18;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
     -fx-cursor: hand;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-border-width: 1px;
-    -fx-border-style: solid;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 0;
 }
 
-.btn:hover {
-    -fx-opacity: 0.9;
-}
-
-.btn:disabled {
-    -fx-opacity: 0.65;
-    -fx-cursor: default;
-}
-
-/* 主要按钮（蓝色） */
-.btn-primary {
-    -fx-background-color: #337ab7;
-    -fx-border-color: #2e6da4;
+.button.btn-primary, .btn-primary {
+    -fx-background-color: linear-gradient(to right, #0891b2, #6366f1);
     -fx-text-fill: white;
 }
 
-.btn-primary:hover {
-    -fx-background-color: #286090;
-    -fx-border-color: #204d74;
-}
-
-/* 成功按钮（绿色） */
-.btn-success {
-    -fx-background-color: #5cb85c;
-    -fx-border-color: #4cae4c;
+.button.btn-primary:hover, .btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #06b6d4, #818cf8);
     -fx-text-fill: white;
 }
 
-.btn-success:hover {
-    -fx-background-color: #449d44;
-    -fx-border-color: #398439;
-}
-
-/* 信息按钮（浅蓝色） */
-.btn-info {
-    -fx-background-color: #5bc0de;
-    -fx-border-color: #46b8da;
+.button.btn-success, .btn-success {
+    -fx-background-color: linear-gradient(to right, #059669, #10b981);
     -fx-text-fill: white;
 }
 
-.btn-info:hover {
-    -fx-background-color: #31b0d5;
-    -fx-border-color: #269abc;
-}
-
-/* 警告按钮（黄色） */
-.btn-warning {
-    -fx-background-color: #f0ad4e;
-    -fx-border-color: #eea236;
+.button.btn-info, .btn-info {
+    -fx-background-color: linear-gradient(to right, #0284c7, #38bdf8);
     -fx-text-fill: white;
 }
 
-.btn-warning:hover {
-    -fx-background-color: #ec971f;
-    -fx-border-color: #d58512;
-}
-
-/* 危险按钮（红色） */
-.btn-danger {
-    -fx-background-color: #d9534f;
-    -fx-border-color: #d43f3a;
+.button.btn-warning, .btn-warning {
+    -fx-background-color: linear-gradient(to right, #d97706, #f59e0b);
     -fx-text-fill: white;
 }
 
-.btn-danger:hover {
-    -fx-background-color: #c9302c;
-    -fx-border-color: #ac2925;
+.button.btn-default, .btn-default {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f1f5f9;
+    -fx-border-color: #475569;
+    -fx-border-width: 1;
 }
 
-/* 默认按钮（灰色） */
-.btn-default {
-    -fx-background-color: #fff;
-    -fx-border-color: #ccc;
-    -fx-text-fill: #333;
+.button.btn-default:hover, .btn-default:hover {
+    -fx-background-color: #475569;
+    -fx-text-fill: white;
 }
 
-.btn-default:hover {
-    -fx-background-color: #e6e6e6;
-    -fx-border-color: #adadad;
+.button.btn-lg, .btn-lg {
+    -fx-padding: 12 24 12 24;
+    -fx-font-size: 15px;
 }
 
-/* 按钮尺寸 */
-.btn-lg {
-    -fx-padding: 10px 16px;
-    -fx-font-size: 18px;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-}
-
-.btn-sm {
-    -fx-padding: 5px 10px;
-    -fx-font-size: 12px;
-    -fx-border-radius: 3px;
-    -fx-background-radius: 3px;
-}
-
-.btn-xs {
-    -fx-padding: 1px 5px;
-    -fx-font-size: 12px;
-    -fx-border-radius: 3px;
-    -fx-background-radius: 3px;
-}
-
-/* ========== 表单控件样式 ========== */
-.form-control {
-    -fx-padding: 6px 12px;
+.text-field, .password-field, .form-control {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-highlight-fill: #0891b2;
+    -fx-highlight-text-fill: white;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 10 14 10 14;
     -fx-font-size: 14px;
-    -fx-background-color: white;
-    -fx-border-color: #ccc;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-border-width: 1px;
 }
 
-.form-control:focused {
-    -fx-border-color: #66afe9;
-    -fx-effect: dropshadow(gaussian, rgba(102, 175, 233, 0.6), 10, 0, 0, 0);
+.text-field:focused, .password-field:focused, .form-control:focused {
+    -fx-border-color: #22d3ee;
 }
 
-.form-group {
-    -fx-spacing: 8px;
-}
-
-/* ========== 标签样式 ========== */
-.label-primary {
-    -fx-background-color: #337ab7;
-    -fx-text-fill: white;
-    -fx-padding: 2px 6px;
-    -fx-background-radius: 3px;
-}
-
-.label-success {
-    -fx-background-color: #5cb85c;
-    -fx-text-fill: white;
-    -fx-padding: 2px 6px;
-    -fx-background-radius: 3px;
-}
-
-.label-info {
-    -fx-background-color: #5bc0de;
-    -fx-text-fill: white;
-    -fx-padding: 2px 6px;
-    -fx-background-radius: 3px;
-}
-
-.label-warning {
-    -fx-background-color: #f0ad4e;
-    -fx-text-fill: white;
-    -fx-padding: 2px 6px;
-    -fx-background-radius: 3px;
-}
-
-.label-danger {
-    -fx-background-color: #d9534f;
-    -fx-text-fill: white;
-    -fx-padding: 2px 6px;
-    -fx-background-radius: 3px;
-}
-
-.label-default {
-    -fx-background-color: #777;
-    -fx-text-fill: white;
-    -fx-padding: 2px 6px;
-    -fx-background-radius: 3px;
-}
-
-/* ========== 标题样式 ========== */
-.h1 {
-    -fx-font-size: 36px;
-    -fx-font-weight: bold;
-}
-
-.h2 {
-    -fx-font-size: 30px;
-    -fx-font-weight: bold;
-}
-
-.h3 {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-}
-
-.h4 {
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-}
-
-.h5 {
+.form-group .label {
+    -fx-text-fill: #e2e8f0;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
 
-.h6 {
-    -fx-font-size: 12px;
+.page-desc, .text-muted {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 14px;
+}
+
+.text-success { -fx-text-fill: #4ade80; }
+.text-danger { -fx-text-fill: #fca5a5; }
+.text-info { -fx-text-fill: #67e8f9; }
+
+.menu-bar {
+    -fx-background-color: #0f172a;
+    -fx-base: #0f172a;
+    -fx-background: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.menu-bar > .container > .menu-button {
+    -fx-background-color: transparent;
+}
+
+.menu-bar > .container > .menu-button > .label,
+.menu-bar .menu .label,
+.menu-bar .label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
+}
+
+.menu-bar > .container > .menu-button:hover,
+.menu-bar > .container > .menu-button:showing {
+    -fx-background-color: #1e293b;
+}
+
+.menu-bar > .container > .menu-button:hover > .label,
+.menu-bar > .container > .menu-button:showing > .label {
+    -fx-text-fill: #22d3ee;
+}
+
+.context-menu {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+}
+
+.menu-item .label { -fx-text-fill: #f1f5f9; }
+.menu-item:focused { -fx-background-color: #334155; }
+.menu-item:focused .label { -fx-text-fill: #22d3ee; }
+
+.table-view {
+    -fx-background-color: #111827;
+    -fx-control-inner-background: #111827;
+    -fx-border-color: #475569;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0f172a;
+}
+
+.table-view .column-header {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+    -fx-size: 44;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #e2e8f0;
     -fx-font-weight: bold;
 }
 
-/* ========== 面板样式 ========== */
-.panel {
-    -fx-background-color: white;
-    -fx-border-color: #ddd;
-    -fx-border-width: 1px;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
+.table-view .table-cell {
+    -fx-text-fill: #f1f5f9;
+    -fx-padding: 10 12 10 12;
 }
 
-.panel-primary {
-    -fx-border-color: #337ab7;
+.table-row-cell {
+    -fx-background-color: #111827;
+    -fx-text-background-color: #f1f5f9;
 }
 
-.panel-success {
-    -fx-border-color: #5cb85c;
+.table-row-cell:odd { -fx-background-color: #0f172a; }
+.table-row-cell:hover { -fx-background-color: #1e293b; }
+.table-row-cell:selected { -fx-background-color: #1e4976; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #ffffff; }
+
+.check-box {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
 }
 
-.panel-info {
-    -fx-border-color: #5bc0de;
+.check-box .box {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #64748b;
 }
 
-.panel-warning {
-    -fx-border-color: #f0ad4e;
+.hyperlink { -fx-text-fill: #67e8f9; }
+.hyperlink:hover { -fx-text-fill: #a5f3fc; }
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #475569;
 }
 
-.panel-danger {
-    -fx-border-color: #d9534f;
-}
-
-.panel-heading {
-    -fx-background-color: #f5f5f5;
-    -fx-border-color: #ddd;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 10px 15px;
-    -fx-font-weight: bold;
-}
-
-.panel-body {
-    -fx-padding: 15px;
-}
-
-/* ========== 表格样式 ========== */
-.table {
-    -fx-border-color: #ddd;
-    -fx-border-width: 1px;
-}
-
-.table-striped > .table-row-cell:odd {
-    -fx-background-color: #f9f9f9;
-}
-
-.table-hover > .table-row-cell:hover {
-    -fx-background-color: #f5f5f5;
-}
-
-.table-bordered {
-    -fx-border-color: #ddd;
-    -fx-border-width: 1px;
-}
-
-/* ========== 导航栏样式 ========== */
-.navbar {
-    -fx-background-color: #f8f8f8;
-    -fx-border-color: #e7e7e7;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 10px;
-}
-
-/* ========== 文本样式 ========== */
-.text-primary {
-    -fx-text-fill: #337ab7;
-}
-
-.text-success {
-    -fx-text-fill: #5cb85c;
-}
-
-.text-info {
-    -fx-text-fill: #5bc0de;
-}
-
-.text-warning {
-    -fx-text-fill: #f0ad4e;
-}
-
-.text-danger {
-    -fx-text-fill: #d9534f;
-}
-
-.text-muted {
-    -fx-text-fill: #777;
-}
-
+.scroll-bar .track { -fx-background-color: #0f172a; }

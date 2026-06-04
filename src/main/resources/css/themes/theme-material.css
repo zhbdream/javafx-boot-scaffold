@@ -1,0 +1,37 @@
+/* Material Design 风格增强（圆角、阴影、聚焦环）- 兼容 JFoenix 视觉语言 */
+.theme-dark .button.btn, .theme-light .button.btn, .theme-custom .button.btn,
+.theme-dark .btn, .theme-light .btn, .theme-custom .btn {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 4, 0, 0, 1);
+}
+
+.theme-dark .button.btn-primary, .theme-light .button.btn-primary, .theme-custom .button.btn-primary,
+.theme-dark .btn-primary, .theme-light .btn-primary, .theme-custom .btn-primary {
+    -fx-effect: dropshadow(gaussian, rgba(8, 145, 178, 0.35), 8, 0, 0, 2);
+}
+
+.theme-dark .action-card, .theme-light .action-card, .theme-custom .action-card,
+.theme-dark .manage-toolbar, .theme-light .manage-toolbar, .theme-custom .manage-toolbar {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 10, 0, 0, 3);
+}
+
+.theme-dark .text-field:focused, .theme-dark .password-field:focused, .theme-dark .form-control:focused,
+.theme-light .text-field:focused, .theme-light .password-field:focused, .theme-light .form-control:focused,
+.theme-custom .text-field:focused, .theme-custom .password-field:focused, .theme-custom .form-control:focused {
+    -fx-effect: dropshadow(gaussian, rgba(8, 145, 178, 0.25), 6, 0, 0, 0);
+}
+
+.theme-dark .dialog-form-root, .theme-light .dialog-form-root, .theme-custom .dialog-form-root {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 18, 0, 0, 6);
+}
+
+.theme-dark .tab-pane .tab:selected, .theme-light .tab-pane .tab:selected, .theme-custom .tab-pane .tab:selected {
+    -fx-background-radius: 8 8 0 0;
+}
+
+/* JFoenix 控件若使用时可继承相同圆角与阴影 */
+.jfx-button, .jfx-text-field {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}

@@ -1,0 +1,171 @@
+@import url("bootstrap-style.css");
+
+.manage-root {
+    -fx-background-color: linear-gradient(to bottom, #0b1120, #0f172a);
+}
+
+.manage-toolbar {
+    -fx-background-color: #151d2e;
+    -fx-background-radius: 12;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 18 20 18 20;
+}
+
+.manage-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.manage-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #cbd5e1;
+}
+
+.breadcrumb {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.manage-root .text-field {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+/* 管理页表格（独立声明，防止切换页面后全局样式丢失） */
+.manage-root .table-view {
+    -fx-background-color: #111827;
+    -fx-control-inner-background: #111827;
+    -fx-border-color: #475569;
+}
+
+.manage-root .table-view .column-header-background {
+    -fx-background-color: #0f172a;
+}
+
+.manage-root .table-view .column-header .label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: bold;
+}
+
+.manage-root .table-view .table-cell {
+    -fx-text-fill: #f1f5f9;
+}
+
+.manage-root .table-row-cell {
+    -fx-background-color: #111827;
+}
+
+.manage-root .table-row-cell:odd {
+    -fx-background-color: #0f172a;
+}
+
+.manage-root .table-row-cell:selected {
+    -fx-background-color: #1e4976;
+}
+
+.manage-root .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.manage-root .button.btn-default {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f1f5f9;
+}
+
+.manage-root .button.btn-primary,
+.manage-root .button.btn-info,
+.manage-root .button.btn-success,
+.manage-root .button.btn-warning {
+    -fx-text-fill: white;
+}
+
+.pagination-bar {
+    -fx-background-color: #151d2e;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+}
+
+.pagination-info {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+.manage-root .combo-box {
+    -fx-background-color: #0f172a;
+}
+
+.manage-root .combo-box .list-cell {
+    -fx-text-fill: #f1f5f9;
+}
+
+.manage-root .date-picker {
+    -fx-background-color: #0f172a;
+}
+
+.manage-root .date-picker .text-field {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #f1f5f9;
+}
+
+.manage-root .tree-table-view {
+    -fx-background-color: #111827;
+    -fx-control-inner-background: #111827;
+    -fx-border-color: #475569;
+}
+
+.manage-root .tree-table-view .column-header-background {
+    -fx-background-color: #0f172a;
+}
+
+.manage-root .tree-table-view .column-header .label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: bold;
+}
+
+.manage-root .tree-table-view .tree-table-cell {
+    -fx-text-fill: #f1f5f9;
+}
+
+.manage-root .tree-table-row-cell {
+    -fx-background-color: #111827;
+}
+
+.manage-root .tree-table-row-cell:odd {
+    -fx-background-color: #0f172a;
+}
+
+.manage-root .tree-table-row-cell:selected {
+    -fx-background-color: #1e4976;
+}
+
+.manage-root .tree-table-row-cell:selected .tree-table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.manage-root .tree-disclosure-node .arrow {
+    -fx-background-color: #94a3b8;
+}
+
+.manage-root .list-view {
+    -fx-background-color: #111827;
+    -fx-control-inner-background: #111827;
+    -fx-border-color: #475569;
+}
+
+.manage-root .list-cell {
+    -fx-text-fill: #f1f5f9;
+    -fx-background-color: #111827;
+}
+
+.manage-root .list-cell:selected {
+    -fx-background-color: #1e4976;
+}
+
+.manage-root .text-area {
+    -fx-control-inner-background: #0f172a;
+    -fx-text-fill: #e2e8f0;
+}

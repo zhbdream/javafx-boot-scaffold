@@ -2,6 +2,7 @@ package io.javafxboot.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.By;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +18,7 @@ import java.util.List;
  */
 @Slf4j
 @Service
+@ConditionalOnBean(WebDriver.class)
 public class SeleniumServiceImpl implements io.javafxboot.service.SeleniumService {
     
     @Autowired

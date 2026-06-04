@@ -1,0 +1,11 @@
+/* 暗色主题强化（默认 bootstrap 已是深色，此处补充 theme-dark 类选择器） */
+.theme-dark.root, .theme-dark .app-root, .theme-dark .login-root, .theme-dark .manage-root {
+    -fx-background-color: #0b1120;
+    -fx-base: #1e293b;
+    -fx-background: #0b1120;
+    -fx-text-fill: #e2e8f0;
+}
+
+.theme-dark .label {
+    -fx-text-fill: #e2e8f0;
+}

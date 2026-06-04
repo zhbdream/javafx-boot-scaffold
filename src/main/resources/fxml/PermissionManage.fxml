@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="768.0" prefWidth="1024.0" styleClass="manage-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.PermissionManageCtrl">
+   <top>
+      <VBox spacing="0.0">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="breadcrumb" text="系统管理 / 权限管理" />
+            <VBox spacing="14.0" styleClass="manage-toolbar">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="manage-title" text="权限管理" />
+                        <Label styleClass="manage-subtitle" text="树形展示菜单与按钮权限，支持指定父级" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onAdd" text="＋ 新增" styleClass="btn btn-success" />
+                        <Button mnemonicParsing="false" onAction="#onEdit" text="编辑" styleClass="btn btn-warning" />
+                        <Button mnemonicParsing="false" onAction="#onToggleStatus" text="启用/禁用" styleClass="btn btn-default" />
+                        <Button mnemonicParsing="false" onAction="#onDelete" text="删除" styleClass="btn btn-default" />
+                        <Button mnemonicParsing="false" onAction="#onExpandAll" text="展开全部" styleClass="btn btn-default" />
+                        <Button mnemonicParsing="false" onAction="#onCollapseAll" text="折叠全部" styleClass="btn btn-default" />
+                        <Button mnemonicParsing="false" onAction="#onRefresh" text="刷新" styleClass="btn btn-info" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onBack" text="← 返回主页" styleClass="btn btn-default" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox styleClass="manage-table-wrap">
+         <children>
+            <TreeTableView fx:id="treePermissions" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TreeTableColumn fx:id="colPermissionName" prefWidth="200.0" text="权限名称" />
+                  <TreeTableColumn fx:id="colPermissionCode" prefWidth="150.0" text="权限编码" />
+                  <TreeTableColumn fx:id="colPermissionType" prefWidth="90.0" text="类型" />
+                  <TreeTableColumn fx:id="colPath" prefWidth="180.0" text="路径" />
+                  <TreeTableColumn fx:id="colStatus" prefWidth="70.0" text="状态" />
+               </columns>
+            </TreeTableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

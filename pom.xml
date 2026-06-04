@@ -5,8 +5,8 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.1.4.RELEASE</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <version>2.7.18</version>
+        <relativePath/>
     </parent>
     <groupId>io.javafxboot</groupId>
     <artifactId>javafx-boot-scaffold</artifactId>
@@ -16,6 +16,14 @@
 
     <properties>
         <java.version>1.8</java.version>
+        <mybatis-plus.version>3.5.7</mybatis-plus.version>
+        <druid.version>1.2.23</druid.version>
+        <hutool.version>5.8.26</hutool.version>
+        <!-- Selenium 4.11+ / WebDriverManager 5.4+ 需要 Java 11，Java 8 项目请锁定以下版本 -->
+        <selenium.version>4.10.0</selenium.version>
+        <webdrivermanager.version>5.3.2</webdrivermanager.version>
+        <fastjson.version>1.2.83</fastjson.version>
+        <poi.version>5.2.5</poi.version>
     </properties>
 
     <dependencies>
@@ -34,15 +42,6 @@
             <artifactId>springboot-javafx-support</artifactId>
             <version>2.1.6</version>
         </dependency>
-        <!-- 注意：BootstrapFX 0.4.0+ 需要 Java 11+
-             由于项目使用 Java 8，改用自定义 CSS 实现 Bootstrap 风格样式
-             如需使用 BootstrapFX，请升级到 Java 11+ -->
-        <!-- JDK 8 内置 JavaFX，无需单独添加依赖 -->
-        <!--<dependency>
-            <groupId>de.jensd</groupId>
-            <artifactId>fontawesomefx</artifactId>
-            <version>8.9</version>
-        </dependency>-->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -51,93 +50,112 @@
         <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
-            <version>4.5.6</version>
+            <version>${hutool.version}</version>
         </dependency>
-        
+
         <!-- ========== 数据库相关 ========== -->
-        <!-- MySQL 驱动 -->
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>8.0.33</version>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
         </dependency>
-        <!-- MyBatis Plus (推荐，比JPA更灵活) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
-            <version>3.5.3.1</version>
+            <version>${mybatis-plus.version}</version>
         </dependency>
-        <!-- 数据库连接池 -->
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>druid-spring-boot-starter</artifactId>
-            <version>1.2.16</version>
+            <version>${druid.version}</version>
         </dependency>
-        
+
         <!-- ========== Selenium 相关 ========== -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>4.15.0</version>
+            <version>${selenium.version}</version>
         </dependency>
-        <!-- WebDriver Manager (自动管理浏览器驱动) -->
         <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
-            <version>5.6.2</version>
+            <version>${webdrivermanager.version}</version>
         </dependency>
-        
+
         <!-- ========== 权限和安全相关 ========== -->
-        <!-- Spring Security BCrypt (仅用于密码加密，不启用整个Spring Security框架) -->
         <dependency>
             <groupId>org.springframework.security</groupId>
             <artifactId>spring-security-crypto</artifactId>
-            <version>5.1.5.RELEASE</version>
         </dependency>
-        <!-- JWT Token (用于无状态认证) -->
-        <dependency>
-            <groupId>io.jsonwebtoken</groupId>
-            <artifactId>jjwt</artifactId>
-            <version>0.9.1</version>
-        </dependency>
-        
+
         <!-- ========== 其他工具 ========== -->
-        <!-- JSON处理 -->
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>fastjson</artifactId>
-            <version>1.2.83</version>
+            <version>${fastjson.version}</version>
         </dependency>
-        <!-- YAML 解析（用于启动前读取配置） -->
-        <dependency>
-            <groupId>org.yaml</groupId>
-            <artifactId>snakeyaml</artifactId>
-            <version>1.23</version>
-        </dependency>
-        <!-- 参数校验 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
-        <!-- AOP 支持（用于日志切面） -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
-        <!-- Excel 操作（Apache POI） -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>
-            <version>5.2.3</version>
+            <version>${poi.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
-            <version>5.2.3</version>
+            <version>${poi.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+            <version>2.3.32</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+            <version>3.5.3</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <version>3.5.3</version>
+        </dependency>
+        <dependency>
+            <groupId>com.github.houbb</groupId>
+            <artifactId>opencc4j</artifactId>
+            <version>1.8.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.jfoenix</groupId>
+            <artifactId>jfoenix</artifactId>
+            <version>8.0.10</version>
         </dependency>
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>src/main/java</directory>
+                <includes>
+                    <include>**/*.xml</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -148,35 +166,14 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>8.8.3</version>
                 <configuration>
-                    <!-- 启动类 -->
                     <mainClass>io.javafxboot.Application</mainClass>
-                    <!-- 公司名称 -->
                     <vendor>JavaFX Boot</vendor>
-                    <!-- 应用名称 ${project.build.finalName} = ${project.artifactId}-${project.version} -->
                     <appName>${project.build.finalName}</appName>
-                    <!-- 发行版本 -->
                     <nativeReleaseVersion>${project.version}</nativeReleaseVersion>
-                    <!--
-                        图标设置
-
-                        > 参考：https://stackoverflow.com/questions/15880102/how-to-set-custom-icon-for-javafx-native-package-icon-on-windows
-
-                        # 方式1（按deployDir、appName配置读取ico文件）
-                        # 使用jfx:native打包时，默认会去src/main/deploy/package/windows/${appName}.ico
-                        <deployDir>${project.basedir}/src/main/deploy</deployDir>
-
-                        # 方式2（固定使用一个图标，与版本号无关）
-                        # 优先级高于第一种方式
-                        <bundleArguments>
-                            <icon>${project.basedir}/src/main/resources/icon/icon.ico</icon>
-                        </bundleArguments>
-                     -->
                     <bundleArguments>
                         <icon>${project.basedir}/src/main/resources/icon/icon.ico</icon>
                     </bundleArguments>
-                    <!-- 桌面图标 -->
                     <needShortcut>true</needShortcut>
-                    <!-- 菜单设置 -->
                     <needMenu>true</needMenu>
                 </configuration>
             </plugin>

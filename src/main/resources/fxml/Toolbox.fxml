@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="768.0" prefWidth="1024.0" styleClass="manage-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.ToolboxCtrl">
+   <top>
+      <VBox spacing="0.0">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="breadcrumb" text="实用工具 / 工具箱" />
+            <VBox spacing="14.0" styleClass="manage-toolbar">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="manage-title" text="工具箱" />
+                        <Label styleClass="manage-subtitle" text="JSON 可视化 · API 测试 · 编码加密 · 二维码生成/解析" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onBack" text="← 返回主页" styleClass="btn btn-default" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets bottom="16.0" left="20.0" right="20.0" top="0.0" />
+         </padding>
+         <tabs>
+            <Tab text="JSON 可视化">
+               <content>
+                  <VBox spacing="10.0">
+                     <HBox spacing="10.0">
+                        <children>
+                           <Button mnemonicParsing="false" onAction="#onJsonFormat" text="格式化" styleClass="btn btn-primary" />
+                           <Button mnemonicParsing="false" onAction="#onJsonValidate" text="校验" styleClass="btn btn-info" />
+                           <Button mnemonicParsing="false" onAction="#onJsonToTree" text="树形预览" styleClass="btn btn-default" />
+                           <Button mnemonicParsing="false" onAction="#onJsonCompress" text="压缩" styleClass="btn btn-default" />
+                        </children>
+                     </HBox>
+                     <SplitPane dividerPositions="0.45" VBox.vgrow="ALWAYS">
+                        <items>
+                           <VBox spacing="6.0">
+                              <children>
+                                 <Label styleClass="section-label" text="输入 JSON" />
+                                 <TextArea fx:id="txtJsonInput" prefRowCount="12" wrapText="true" styleClass="form-control" VBox.vgrow="ALWAYS" />
+                              </children>
+                           </VBox>
+                           <SplitPane dividerPositions="0.5">
+                              <items>
+                                 <VBox spacing="6.0">
+                                    <children>
+                                       <Label styleClass="section-label" text="格式化结果" />
+                                       <TextArea fx:id="txtJsonOutput" editable="false" prefRowCount="12" wrapText="true" styleClass="form-control" VBox.vgrow="ALWAYS" />
+                                    </children>
+                                 </VBox>
+                                 <VBox spacing="6.0">
+                                    <children>
+                                       <Label styleClass="section-label" text="树形结构" />
+                                       <TreeView fx:id="treeJson" VBox.vgrow="ALWAYS" />
+                                    </children>
+                                 </VBox>
+                              </items>
+                           </SplitPane>
+                        </items>
+                     </SplitPane>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="API 测试">
+               <content>
+                  <VBox spacing="10.0">
+                     <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <children>
+                           <ComboBox fx:id="cmbHttpMethod" prefWidth="100.0" styleClass="form-control" />
+                           <TextField fx:id="txtApiUrl" promptText="https://api.example.com/path" HBox.hgrow="ALWAYS" styleClass="form-control" />
+                           <Button mnemonicParsing="false" onAction="#onApiSend" text="发送请求" styleClass="btn btn-success" />
+                        </children>
+                     </HBox>
+                     <Label fx:id="lblApiStatus" styleClass="manage-subtitle" text="等待请求..." />
+                     <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS">
+                        <items>
+                           <VBox spacing="8.0">
+                              <children>
+                                 <Label styleClass="section-label" text="请求头（每行 Key: Value）" />
+                                 <TextArea fx:id="txtApiHeaders" prefRowCount="4" promptText="Content-Type: application/json" styleClass="form-control" />
+                                 <Label styleClass="section-label" text="请求体" />
+                                 <TextArea fx:id="txtApiBody" prefRowCount="10" wrapText="true" styleClass="form-control" VBox.vgrow="ALWAYS" />
+                              </children>
+                           </VBox>
+                           <VBox spacing="8.0">
+                              <children>
+                                 <Label styleClass="section-label" text="响应头" />
+                                 <TextArea fx:id="txtApiRespHeaders" editable="false" prefRowCount="4" styleClass="form-control" />
+                                 <Label styleClass="section-label" text="响应体" />
+                                 <TextArea fx:id="txtApiRespBody" editable="false" prefRowCount="10" wrapText="true" styleClass="form-control" VBox.vgrow="ALWAYS" />
+                              </children>
+                           </VBox>
+                        </items>
+                     </SplitPane>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="编码加密">
+               <content>
+                  <VBox spacing="10.0">
+                     <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <children>
+                           <ComboBox fx:id="cmbCodecOp" prefWidth="180.0" styleClass="form-control" />
+                           <TextField fx:id="txtCodecKey" promptText="AES/DES 密钥" prefWidth="220.0" styleClass="form-control" />
+                           <Button mnemonicParsing="false" onAction="#onCodecTransform" text="转换" styleClass="btn btn-primary" />
+                           <Button mnemonicParsing="false" onAction="#onCodecSwap" text="输出 → 输入" styleClass="btn btn-default" />
+                        </children>
+                     </HBox>
+                     <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS">
+                        <items>
+                           <VBox spacing="6.0">
+                              <children>
+                                 <Label styleClass="section-label" text="输入" />
+                                 <TextArea fx:id="txtCodecInput" prefRowCount="14" wrapText="true" styleClass="form-control" VBox.vgrow="ALWAYS" />
+                              </children>
+                           </VBox>
+                           <VBox spacing="6.0">
+                              <children>
+                                 <Label styleClass="section-label" text="输出" />
+                                 <TextArea fx:id="txtCodecOutput" editable="false" prefRowCount="14" wrapText="true" styleClass="form-control" VBox.vgrow="ALWAYS" />
+                              </children>
+                           </VBox>
+                        </items>
+                     </SplitPane>
+                  </VBox>
+               </content>
+            </Tab>
+            <Tab text="二维码">
+               <content>
+                  <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                     <VBox prefWidth="360.0" spacing="10.0">
+                        <children>
+                           <Label styleClass="section-label" text="生成二维码" />
+                           <TextArea fx:id="txtQrContent" prefRowCount="4" promptText="输入要编码的内容" wrapText="true" styleClass="form-control" />
+                           <HBox alignment="CENTER_LEFT" spacing="10.0">
+                              <children>
+                                 <Label text="尺寸" />
+                                 <Spinner fx:id="spQrSize" editable="true" prefWidth="90.0" />
+                              </children>
+                           </HBox>
+                           <HBox alignment="CENTER_LEFT" spacing="10.0">
+                              <children>
+                                 <Button mnemonicParsing="false" onAction="#onQrPickLogo" text="选择 Logo" styleClass="btn btn-default" />
+                                 <Label fx:id="lblQrLogo" styleClass="manage-subtitle" text="未选择 Logo" />
+                              </children>
+                           </HBox>
+                           <HBox spacing="10.0">
+                              <children>
+                                 <Button mnemonicParsing="false" onAction="#onQrGenerate" text="生成" styleClass="btn btn-success" />
+                                 <Button mnemonicParsing="false" onAction="#onQrSave" text="保存图片" styleClass="btn btn-primary" />
+                              </children>
+                           </HBox>
+                           <Separator />
+                           <Label styleClass="section-label" text="解析二维码" />
+                           <Button mnemonicParsing="false" onAction="#onQrDecode" text="选择图片并解析" styleClass="btn btn-info" />
+                           <TextArea fx:id="txtQrDecode" editable="false" prefRowCount="3" wrapText="true" styleClass="form-control" />
+                        </children>
+                     </VBox>
+                     <VBox alignment="TOP_CENTER" HBox.hgrow="ALWAYS" spacing="10.0" styleClass="manage-table-wrap">
+                        <padding>
+                           <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                        </padding>
+                        <children>
+                           <Label styleClass="section-label" text="预览" />
+                           <ImageView fx:id="imgQrPreview" fitHeight="360.0" fitWidth="360.0" preserveRatio="true" />
+                        </children>
+                     </VBox>
+                  </HBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

@@ -1,28 +1,22 @@
-package io.javafxboot.service;
-
-import com.baomidou.mybatisplus.extension.service.IService;
-import io.javafxboot.entity.OperateLog;
-
-/**
- * 操作日志服务接口
- *
- * @author ceadeal
- * @date 2024
- */
-public interface OperateLogService extends IService<OperateLog> {
-    
-    /**
-     * 保存操作日志
-     *
-     * @param operateLog 操作日志
-     */
-    void saveLog(OperateLog operateLog);
-    
-    /**
-     * 异步保存操作日志
-     *
-     * @param operateLog 操作日志
-     */
-    void saveLogAsync(OperateLog operateLog);
-}
-
+package io.javafxboot.service;
+
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.IService;
+import io.javafxboot.entity.OperateLog;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+public interface OperateLogService extends IService<OperateLog> {
+
+    void saveLog(OperateLog operateLog);
+
+    void saveLogAsync(OperateLog operateLog);
+
+    IPage<OperateLog> pageQuery(String username, String module, Integer status,
+                                LocalDateTime startTime, LocalDateTime endTime,
+                                int pageNum, int pageSize);
+
+    List<OperateLog> listForExport(String username, String module, Integer status,
+                                   LocalDateTime startTime, LocalDateTime endTime, int limit);
+}

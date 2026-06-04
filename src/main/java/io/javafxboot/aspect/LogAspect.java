@@ -2,7 +2,7 @@ package io.javafxboot.aspect;
 
 import com.alibaba.fastjson.JSON;
 import io.javafxboot.annotation.Log;
-import io.javafxboot.ctrl.LoginCtrl;
+import io.javafxboot.config.UserContext;
 import io.javafxboot.entity.OperateLog;
 import io.javafxboot.entity.User;
 import io.javafxboot.service.OperateLogService;
@@ -33,6 +33,9 @@ public class LogAspect {
     @Autowired
     private OperateLogService operateLogService;
     
+    @Autowired
+    private UserContext userContext;
+    
     /**
      * 定义切点：所有标注了 @Log 注解的方法
      */
@@ -58,7 +61,7 @@ public class LogAspect {
         String fullMethodName = className + "." + methodName;
         
         // 获取当前用户
-        User currentUser = LoginCtrl.getCurrentUser();
+        User currentUser = userContext.getCurrentUser();
         Long userId = currentUser != null ? currentUser.getId() : null;
         String username = currentUser != null ? currentUser.getUsername() : "未知";
         

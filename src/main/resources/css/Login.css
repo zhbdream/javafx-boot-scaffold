@@ -1,26 +1,83 @@
-/* 登录界面样式 */
-.root {
-    -fx-background-color: #f5f5f5;
+@import url("bootstrap-style.css");
+
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #0b1120, #111827 40%, #1e1b4b);
 }
 
-.button {
-    -fx-background-color: #4CAF50;
+.login-card {
+    -fx-background-color: #151d2e;
+    -fx-background-radius: 16;
+    -fx-border-color: #4338ca;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 36 40 36 40;
+    -fx-max-width: 420;
+    -fx-min-width: 380;
+}
+
+.login-badge {
+    -fx-background-color: linear-gradient(to right, #0891b2, #6366f1);
+    -fx-background-radius: 50;
+    -fx-min-width: 64;
+    -fx-min-height: 64;
+    -fx-max-width: 64;
+    -fx-max-height: 64;
+    -fx-alignment: center;
+    -fx-font-size: 28px;
     -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.login-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.login-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #cbd5e1;
+}
+
+.login-form .label {
+    -fx-text-fill: #f1f5f9;
     -fx-font-size: 14px;
-    -fx-cursor: hand;
+    -fx-font-weight: bold;
 }
 
-.button:hover {
-    -fx-background-color: #45a049;
+.login-root .text-field,
+.login-root .password-field {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-border-color: #64748b;
 }
 
-.button:disabled {
-    -fx-background-color: #cccccc;
-    -fx-text-fill: #666666;
+.login-root .check-box {
+    -fx-text-fill: #e2e8f0;
 }
 
-.text-field, .password-field {
-    -fx-pref-height: 35px;
-    -fx-font-size: 14px;
+.login-message-error {
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
 }
 
+.login-message-success {
+    -fx-text-fill: #4ade80;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.login-root .button.btn-primary {
+    -fx-background-color: linear-gradient(to right, #0891b2, #6366f1);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.login-footer {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}

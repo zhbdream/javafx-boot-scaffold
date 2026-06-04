@@ -1,95 +1,95 @@
-package io.javafxboot.config;
-
-import io.javafxboot.entity.User;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
-/**
- * Session 管理器（单机版，实际生产环境可使用 Redis）
- *
- * @author ceadeal
- * @date 2024
- */
-@Slf4j
-@Component
-public class SessionManager {
-    
-    /**
-     * Session 存储（token -> User）
-     */
-    private static final Map<String, User> SESSION_STORE = new HashMap<>();
-    
-    /**
-     * 用户ID -> Token 映射（用于单点登录）
-     */
-    private static final Map<Long, String> USER_TOKEN_MAP = new HashMap<>();
-    
-    /**
-     * 创建 Session
-     *
-     * @param user 用户信息
-     * @return Token
-     */
-    public String createSession(User user) {
-        // 如果用户已登录，先清除旧 Session
-        String oldToken = USER_TOKEN_MAP.get(user.getId());
-        if (oldToken != null) {
-            SESSION_STORE.remove(oldToken);
-        }
-        
-        // 创建新 Session
-        String token = UUID.randomUUID().toString().replace("-", "");
-        SESSION_STORE.put(token, user);
-        USER_TOKEN_MAP.put(user.getId(), token);
-        
-        log.info("用户 {} 登录成功，Token: {}", user.getUsername(), token);
-        return token;
-    }
-    
-    /**
-     * 获取 Session 中的用户
-     *
-     * @param token Token
-     * @return 用户信息，如果不存在返回 null
-     */
-    public User getUser(String token) {
-        return SESSION_STORE.get(token);
-    }
-    
-    /**
-     * 移除 Session
-     *
-     * @param token Token
-     */
-    public void removeSession(String token) {
-        User user = SESSION_STORE.remove(token);
-        if (user != null) {
-            USER_TOKEN_MAP.remove(user.getId());
-            log.info("用户 {} 退出登录", user.getUsername());
-        }
-    }
-    
-    /**
-     * 检查 Token 是否有效
-     *
-     * @param token Token
-     * @return 是否有效
-     */
-    public boolean isValid(String token) {
-        return SESSION_STORE.containsKey(token);
-    }
-    
-    /**
-     * 清除所有 Session（用于系统维护）
-     */
-    public void clearAll() {
-        SESSION_STORE.clear();
-        USER_TOKEN_MAP.clear();
-        log.info("已清除所有 Session");
-    }
-}
-
+package io.javafxboot.config;
+
+import io.javafxboot.entity.User;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+@Slf4j
+@Component
+public class SessionManager {
+
+    private static class SessionEntry {
+        private final User user;
+        private long expireAtMillis;
+
+        SessionEntry(User user, long expireAtMillis) {
+            this.user = user;
+            this.expireAtMillis = expireAtMillis;
+        }
+    }
+
+    private final Map<String, SessionEntry> sessionStore = new ConcurrentHashMap<>();
+    private final Map<Long, String> userTokenMap = new ConcurrentHashMap<>();
+
+    @Autowired
+    private AppConfig appConfig;
+
+    public String createSession(User user) {
+        String oldToken = userTokenMap.get(user.getId());
+        if (oldToken != null) {
+            sessionStore.remove(oldToken);
+        }
+
+        String token = UUID.randomUUID().toString().replace("-", "");
+        sessionStore.put(token, new SessionEntry(user, nextExpireAt()));
+        userTokenMap.put(user.getId(), token);
+
+        log.info("用户 {} 登录成功，Token: {}", user.getUsername(), token);
+        return token;
+    }
+
+    public User getUser(String token) {
+        SessionEntry entry = sessionStore.get(token);
+        return entry == null ? null : entry.user;
+    }
+
+    public void removeSession(String token) {
+        SessionEntry entry = sessionStore.remove(token);
+        if (entry != null) {
+            userTokenMap.remove(entry.user.getId());
+            log.info("用户 {} 退出登录", entry.user.getUsername());
+        }
+    }
+
+    public boolean isValid(String token) {
+        SessionEntry entry = sessionStore.get(token);
+        if (entry == null) {
+            return false;
+        }
+        if (System.currentTimeMillis() > entry.expireAtMillis) {
+            removeSession(token);
+            log.info("Session 已过期，Token: {}", token);
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * 滑动续期：有效操作时延长 Session
+     */
+    public void touch(String token) {
+        SessionEntry entry = sessionStore.get(token);
+        if (entry != null && System.currentTimeMillis() <= entry.expireAtMillis) {
+            entry.expireAtMillis = nextExpireAt();
+        }
+    }
+
+    public void clearAll() {
+        sessionStore.clear();
+        userTokenMap.clear();
+        log.info("已清除所有 Session");
+    }
+
+    private long nextExpireAt() {
+        int minutes = 120;
+        if (appConfig.getSession() != null && appConfig.getSession().getTimeoutMinutes() != null) {
+            minutes = appConfig.getSession().getTimeoutMinutes();
+        }
+        return System.currentTimeMillis() + minutes * 60_000L;
+    }
+}

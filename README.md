@@ -3,13 +3,14 @@
 <div align="center">
 
 ![Java](https://img.shields.io/badge/Java-1.8-orange.svg)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.1.4-brightgreen.svg)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-2.7.18-brightgreen.svg)
 ![JavaFX](https://img.shields.io/badge/JavaFX-8-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Gitee](https://img.shields.io/badge/Gitee-zhbdream%2Fjavafx--boot--scaffold-red.svg)
 
 **一个基于 JavaFX + Spring Boot 的桌面应用脚手架项目，集成常用功能模块，开箱即用**
 
-[功能特性](#-功能特性) • [快速开始](#-快速开始) • [项目结构](#-项目结构) • [配置说明](#-配置说明) • [使用示例](#-使用示例)
+[功能特性](#-功能特性) • [界面预览](#-界面预览) • [快速开始](#-快速开始) • [项目结构](#-项目结构) • [配置说明](#-配置说明)
 
 </div>
 
@@ -21,23 +22,61 @@
 
 ### ✨ 核心特性
 
-- 🎨 **现代化 UI 设计**：基于 Bootstrap 风格的 CSS 样式，界面美观大方
+- 🎨 **现代化 UI 设计**：默认暗色科技风，支持亮/暗/自定义配色与 Material 风格
 - 🔐 **完整的权限系统**：用户、角色、权限三级权限管理，支持细粒度权限控制
 - 🤖 **Selenium 自动化集成**：内置 Selenium WebDriver，支持浏览器自动化操作
 - 📝 **操作日志记录**：基于 AOP 的操作日志记录，支持异步保存
 - ⚡ **全局异常处理**：统一的异常处理机制，优雅的错误提示
 - 🛠️ **丰富的工具类库**：日期、字符串、文件、JSON、HTTP、Excel 等常用工具类
+- ⚙️ **开发工具**：代码生成器（Entity~FXML 全套）、数据库浏览器（查表/CRUD/统计）
 - 📦 **开箱即用**：完善的配置文件和数据库初始化脚本，快速启动项目
+
+## 📸 界面预览
+
+### 主控制台
+
+![主控制台](docs/images/dashboard.png)
+
+### 登录页
+
+![登录页](docs/images/login.png)
+
+### 代码生成器
+
+![代码生成器](docs/images/codegen.png)
+
+### 数据库浏览器
+
+![数据库浏览器](docs/images/db-browser.png)
+
+### 工具箱
+
+![工具箱](docs/images/toolbox.png)
+
+| 页面 | 状态 | 文件 |
+|------|------|------|
+| 主控制台 | ✅ | `dashboard.png` |
+| 登录页 | ✅ | `login.png` |
+| 代码生成器 | ✅ | `codegen.png` |
+| 数据库浏览器 | ✅ | `db-browser.png` |
+| 工具箱 | ✅ | `toolbox.png` |
+| 用户管理 | 待补充 | `user-manage.png` |
+| 操作日志 | 待补充 | `operate-log.png` |
+| 角色/权限 | 待补充 | `rbac.png` |
+| 主题设置 | 待补充 | `theme.png` |
 
 ## 🛠️ 技术栈
 
 | 技术 | 版本 | 说明 |
 |------|------|------|
 | Java | 1.8+ | JDK 8 内置 JavaFX |
-| Spring Boot | 2.1.4 | 核心框架 |
-| MyBatis Plus | 3.x | ORM 框架 |
-| MySQL | 5.7+ | 数据库 |
-| Selenium | 4.x | 浏览器自动化 |
+| Spring Boot | 2.7.18 | 核心框架（2.x 末版，兼容 Java 8） |
+| MyBatis Plus | 3.5.7 | ORM 框架 |
+| MySQL / H2 | 5.7+ / 内存库 | 生产用 MySQL；Demo 模式用 H2 |
+| Selenium | 4.10.0 | 浏览器自动化（Java 8 最高兼容 4.10.x） |
+| Hutool | 5.8.26 | 工具库 |
+| FreeMarker | - | 代码生成器模板引擎 |
+| ZXing / OpenCC4j | - | 工具箱二维码、简繁转换 |
 | Lombok | - | 简化代码 |
 | Druid | - | 数据库连接池 |
 
@@ -87,6 +126,12 @@
 - ✅ **RandomUtil**：随机数生成
 - ✅ **ImageUtil**：图片处理
 
+### 6. 开发工具
+- ✅ **代码生成器**：JDBC 读表元数据，FreeMarker 生成 Entity / Mapper / Service / Ctrl / FXML
+- ✅ **数据库浏览器**：任意表分页查询、通用 CRUD、数值/日期列统计
+- ✅ **工具箱**：JSON 可视化、API 测试、编码加密、二维码生成/解析
+- ✅ **权限自动补全**：`RbacDataInitializer` 为旧库补全 `CODE_GEN`、`DB_BROWSER`、`TOOLBOX` 等权限
+
 ## 🚀 快速开始
 
 ### 环境要求
@@ -105,7 +150,7 @@ git clone https://gitee.com/zhbdream/javafx-boot-scaffold.git
 cd javafx-boot-scaffold
 ```
 
-#### 2. 创建数据库
+#### 2. 创建数据库（MySQL 模式）
 
 执行数据库初始化脚本：
 
@@ -114,6 +159,28 @@ mysql -u root -p < src/main/resources/db/schema.sql
 ```
 
 或者手动执行 SQL 文件中的语句。
+
+> **已有数据库升级**：若之前已执行过旧版 schema，启动时 `RbacDataInitializer`（`app.init-rbac-data: true`）会自动补全缺失权限；也可手动执行：
+> ```sql
+> INSERT INTO sys_permission (permission_code, permission_name, permission_type, parent_id, path, icon, sort_order, status)
+> VALUES ('CODE_GEN', '代码生成', 'MENU', 1, '/devtools/codegen', 'codegen', 5, 1),
+>        ('DB_BROWSER', '数据库浏览器', 'MENU', 1, '/devtools/db-browser', 'database', 6, 1),
+>        ('TOOLBOX', '工具箱', 'MENU', 0, '/toolbox', 'toolbox', 50, 1);
+> INSERT INTO sys_role_permission (role_id, permission_id)
+> SELECT 1, id FROM sys_permission WHERE permission_code IN ('CODE_GEN', 'DB_BROWSER', 'TOOLBOX');
+> ```
+
+#### 2b. 零配置 Demo 模式（推荐新手体验）
+
+无需安装 MySQL，使用 H2 内存数据库即可运行：
+
+在 IDEA Run Configuration 的 **VM options** 中添加：
+
+```
+-Dspring.profiles.active=demo
+```
+
+或在 **Active profiles** 中填写 `demo`。Demo 模式会自动初始化数据，默认账号仍为 `admin` / `admin123`，且默认关闭 Selenium 以加快启动。
 
 #### 3. 配置数据库连接
 
@@ -133,13 +200,9 @@ spring:
 app:
   # 是否启用登录验证（true-需要登录，false-跳过登录直接进入主界面）
   enable-auth: true
-  
-  # JWT Token 密钥（建议修改为随机字符串）
-  jwt-secret: your-secret-key
-  
-  # Token 过期时间（小时）
-  jwt-expiration: 24
 ```
+
+**开发环境**：复制 `src/main/resources/application-dev.yml.example` 为 `application-dev.yml`，在 IDE 中激活 `dev` profile 即可跳过登录并开启 SQL 日志。
 
 #### 5. 编译运行
 
@@ -160,7 +223,82 @@ mvn javafx:run
 - **用户名**：`admin`
 - **密码**：`admin123`
 
-> ⚠️ **安全提示**：生产环境请务必修改默认密码！
+> ⚠️ **安全提示**：生产环境请务必修改默认密码！开发环境可激活 `dev` profile 自动填充测试账号。
+
+## 📋 功能状态
+
+| 模块 | 状态 | 说明 |
+|------|------|------|
+| 用户登录/登出 | ✅ 已实现 | Session + BCrypt 密码验证 |
+| 用户管理 CRUD | ✅ 已实现 | 新增/编辑/启用禁用/重置密码/分配角色 |
+| 角色管理 CRUD | ✅ 已实现 | 新增/编辑/删除/分配权限 |
+| 权限管理 CRUD | ✅ 已实现 | 树形展示、父级选择、新增/编辑/删除 |
+| 登录安全 | ✅ 已实现 | 失败锁定 + Session 超时滑动续期 |
+| 操作日志 UI | ✅ 已实现 | 分页查询、日期筛选、Excel 导出 |
+| 权限即时刷新 | ✅ 已实现 | 分配角色/权限后菜单自动更新 |
+| 动态菜单可见性 | ✅ 已实现 | 按权限码隐藏菜单与快捷卡片 |
+| Selenium 脚本运行 | ✅ 已实现 | 自定义 URL + 预设地址 |
+| 权限拦截 | ✅ 已实现 | 菜单/按钮级权限码校验 |
+| 操作日志 AOP | ✅ 已实现 | 异步记录 Service 层操作 |
+| H2 Demo 模式 | ✅ 已实现 | `-Dspring.profiles.active=demo` 零 MySQL 启动 |
+| Selenium 集成 | ✅ 已实现 | 可通过 `selenium.enabled` 开关 |
+| 全局异常处理 | ✅ 已实现 | 业务/系统异常统一处理 |
+| 代码生成器 | ✅ 已实现 | 选表生成 Entity~FXML 全套代码 |
+| 数据库浏览器 | ✅ 已实现 | 分页查表、通用 CRUD、列统计 |
+| 工具箱 | ✅ 已实现 | JSON/API/编码加密/二维码 |
+| UI 主题系统 | ✅ 已实现 | 亮/暗/自定义配色、Material 风格、HiDPI |
+
+## 🎨 主题与外观
+
+**默认暗色主题**。入口：顶栏「☀ 亮色 / 🎨 主题」、首页「主题与外观」卡片、常用操作、**帮助 → 主题与外观**。
+
+| 能力 | 说明 |
+|------|------|
+| 暗色 / 亮色 | 一键切换，全局 CSS 即时生效 |
+| 自定义配色 | 主色、强调色、背景、面板色，生成 `theme-custom.css` |
+| Material 风格 | 圆角、阴影、聚焦环 |
+| HiDPI | 启动时 `prism.allowhidpi=true`，可设 UI 缩放（重启生效） |
+| 持久化 | `~/.javafx-boot-scaffold/theme.json`（首次启动写入暗色默认） |
+
+默认配置见 `application.yml` → `app.theme`（`mode: dark`）。
+
+## 🧰 工具箱
+
+菜单：**工具箱 → 打开工具箱**（权限码 `TOOLBOX`）
+
+| 标签页 | 功能 |
+|--------|------|
+| JSON 可视化 | 格式化、校验、压缩、树形结构预览 |
+| API 测试 | GET/POST/PUT/DELETE 等，自定义 Header/Body，查看响应 |
+| 编码加密 | Base64、MD5、AES/DES、Hex、URL/HTML、摩斯密码、简繁互转、金额大写 |
+| 二维码 | 生成（可嵌 Logo）、保存 PNG、图片解析 |
+
+## 🔧 代码生成器
+
+菜单：**开发工具 → 代码生成器**（权限码 `CODE_GEN`）
+
+1. 左侧选择数据表，右侧预览字段结构
+2. 配置模块名称、作者、输出目录
+3. 默认输出到 `generated/` 目录；勾选「直接写入 src/main」可写入工程源码
+4. 生成 9 类文件 + `codegen-output/*-integration.txt` 集成说明（菜单/权限 SQL）
+   - 含 `Mapper.java` + `Mapper.xml`（XML 为 resultMap 预留，CRUD 仍由 MyBatis Plus 提供）
+5. **Rebuild Project** 后重启应用，按 integration 说明注册菜单
+
+**增强功能：**
+- 支持 Ctrl/Shift **多表批量生成**
+- 勾选 **自动注册权限** 写入 `sys_permission`（菜单仍需集成向导中的 Main.fxml 步骤）
+- 生成 **集成向导** 按钮可预览菜单/Controller 片段
+- 模板支持 `BigDecimal` / `LocalDate` / `LocalDateTime` 表单解析
+- 有关键字列时自动生成 `Mapper.xml` 分页 SQL
+
+## 🗄 数据库浏览器
+
+菜单：**开发工具 → 数据库浏览器**（权限码 `DB_BROWSER`）
+
+1. 左侧选择任意业务表，右侧分页浏览数据
+2. 支持新增、编辑、删除（需表有主键）
+3. 「统计」页面对数值列求和/均值、日期列最早/最晚等
+4. 旧库缺权限时由 `RbacDataInitializer` 自动补全
 
 ## 📁 项目结构
 
@@ -172,20 +310,26 @@ javafx-boot-scaffold/
 │   │   │   └── io/javafxboot/
 │   │   │       ├── annotation/          # 自定义注解
 │   │   │       ├── aspect/              # AOP 切面
-│   │   │       ├── config/              # 配置类
+│   │   │       ├── codegen/             # 代码生成器（元数据、模板、集成）
+│   │   │       ├── config/              # 配置类（含 theme/ 主题系统）
 │   │   │       ├── ctrl/                # 控制器
+│   │   │       ├── dbbrowser/           # 数据库浏览器
+│   │   │       ├── toolbox/             # 工具箱（JSON/API/编码/二维码）
 │   │   │       ├── entity/              # 实体类
 │   │   │       ├── exception/           # 异常类
-│   │   │       ├── mapper/               # MyBatis Mapper
+│   │   │       ├── mapper/              # MyBatis Mapper
 │   │   │       ├── service/             # 服务层
 │   │   │       ├── util/                # 工具类
 │   │   │       │   └── selenium/        # Selenium 工具类
 │   │   │       └── view/                # 视图类
 │   │   └── resources/
 │   │       ├── application.yml          # 应用配置
+│   │       ├── application-dev.yml.example  # 开发环境配置模板
+│   │       ├── codegen/templates/       # FreeMarker 代码模板
 │   │       ├── db/                      # 数据库脚本
 │   │       ├── fxml/                    # FXML 界面文件
-│   │       ├── css/                     # 样式文件
+│   │       ├── css/                     # 样式文件（含 themes/ 亮暗主题）
+│   │       ├── mapper/                  # MyBatis XML
 │   │       └── icon/                    # 图标资源
 │   └── test/                            # 测试代码
 ├── pom.xml                              # Maven 配置
@@ -210,6 +354,7 @@ spring:
 
 ```yaml
 selenium:
+  enabled: true                 # 是否启用（false 可加快启动）
   browser-type: chrome          # 浏览器类型: chrome, firefox, edge
   headless: false               # 是否无头模式
   implicit-wait: 10             # 隐式等待时间（秒）
@@ -222,10 +367,42 @@ selenium:
 
 ```yaml
 app:
-  enable-auth: true             # 是否启用登录验证
-  jwt-secret: your-secret-key   # JWT 密钥
-  jwt-expiration: 24            # Token 过期时间（小时）
+  enable-auth: true             # 是否启用登录验证（默认 true）
+  init-default-admin: true      # 启动时自动修复 admin 默认密码（生产建议 false）
+  login:
+    max-attempts: 5             # 连续登录失败次数上限
+    lock-minutes: 15            # 超出后锁定分钟数
+  session:
+    timeout-minutes: 120        # Session 超时（分钟），操作时滑动续期
 ```
+
+Session 由 `SessionManager` 管理（内存 Token + 超时，适合单机桌面应用）。
+连续登录失败超过 `max-attempts` 后将临时锁定；每次有效操作会续期 Session。
+首次导入数据库后，若 admin 无法登录，`DefaultAdminInitializer` 会自动将密码重置为 `admin123`。
+
+### 主题配置
+
+```yaml
+app:
+  theme:
+    mode: dark                  # 默认暗色；可选 light / custom
+    material-style: true
+    primary-color: "#0891b2"
+    accent-color: "#6366f1"
+    background-color: "#0b1120"
+    surface-color: "#151d2e"
+    ui-scale: 0                 # 0=自动 HiDPI，1.0~2.0 手动缩放
+```
+
+用户切换主题后会写入 `~/.javafx-boot-scaffold/theme.json`，下次启动优先读取用户偏好。
+
+### 运行测试
+
+```bash
+mvn test -Dspring.profiles.active=demo
+```
+
+Demo profile 使用 H2 内存库，适合 CI 与本地快速验证。
 
 ## 💡 使用示例
 
@@ -236,16 +413,17 @@ app:
 private SeleniumService seleniumService;
 
 // 打开网页
-seleniumService.navigateTo("https://www.example.com");
+seleniumService.openUrl("https://www.example.com");
 
-// 查找元素并点击
-seleniumService.click(By.id("submit-btn"));
+// 查找元素并操作
+WebElement btn = seleniumService.findElementById("submit-btn");
+seleniumService.click(btn);
 
-// 输入文本
-seleniumService.sendKeys(By.name("username"), "testuser");
+WebElement input = seleniumService.findElementByCssSelector("input[name=username]");
+seleniumService.inputText(input, "testuser");
 
-// 截图
-seleniumService.takeScreenshot("screenshot.png");
+// 获取页面信息
+String title = seleniumService.getTitle();
 ```
 
 ### 2. 使用工具类
@@ -255,11 +433,11 @@ seleniumService.takeScreenshot("screenshot.png");
 String dateStr = DateUtil.format(LocalDateTime.now(), "yyyy-MM-dd HH:mm:ss");
 
 // JSON 处理
-String json = JsonUtil.toJson(user);
+String json = JsonUtil.toJsonString(user);
 User user = JsonUtil.parseObject(json, User.class);
 
 // Excel 读取
-List<Map<String, Object>> data = ExcelUtil.readExcel("data.xlsx");
+List<List<String>> data = ExcelUtil.readExcel("data.xlsx");
 
 // HTTP 请求
 String response = HttpUtil.get("https://api.example.com/data");
@@ -290,6 +468,10 @@ throw new SystemException("数据库连接失败");
 
 ### 添加新功能模块
 
+**方式一（推荐）**：菜单 **开发工具 → 代码生成器**，选表生成 Entity / Mapper / Service / Ctrl / FXML，按集成向导补菜单。
+
+**方式二（手工）**：
+
 1. 在 `entity` 包下创建实体类
 2. 在 `mapper` 包下创建 Mapper 接口
 3. 在 `service` 包下创建服务接口和实现
@@ -299,7 +481,8 @@ throw new SystemException("数据库连接失败");
 
 ### 自定义样式
 
-编辑 `src/main/resources/css/bootstrap-style.css` 文件，修改 Bootstrap 风格的样式。
+- **推荐**：通过 **帮助 → 主题与外观** 切换亮/暗或自定义配色
+- **进阶**：编辑 `css/themes/theme-dark.css` / `theme-light.css`，或修改 `css/bootstrap-style.css` 基础变量
 
 ### 打包部署
 

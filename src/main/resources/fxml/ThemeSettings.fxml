@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="768.0" prefWidth="1024.0" styleClass="manage-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.ThemeSettingsCtrl">
+   <top>
+      <VBox spacing="0.0">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="breadcrumb" text="帮助 / 主题与外观" />
+            <VBox spacing="14.0" styleClass="manage-toolbar">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="manage-title" text="主题与外观" />
+                        <Label styleClass="manage-subtitle" text="亮色 / 暗色 / 自定义配色 · Material 风格 · HiDPI 跨平台" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onApply" text="保存并应用" styleClass="btn btn-success" />
+                        <Button mnemonicParsing="false" onAction="#onPreview" text="预览" styleClass="btn btn-primary" />
+                        <Button mnemonicParsing="false" onAction="#onReset" text="恢复默认" styleClass="btn btn-default" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onBack" text="← 返回主页" styleClass="btn btn-default" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="16.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="0.0" />
+         </padding>
+         <children>
+            <GridPane hgap="16.0" vgap="14.0" styleClass="manage-toolbar">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <columnConstraints>
+                  <ColumnConstraints prefWidth="120.0" />
+                  <ColumnConstraints hgrow="ALWAYS" prefWidth="280.0" />
+                  <ColumnConstraints prefWidth="120.0" />
+                  <ColumnConstraints hgrow="ALWAYS" prefWidth="280.0" />
+               </columnConstraints>
+               <children>
+                  <Label text="主题模式" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <ComboBox fx:id="cmbThemeMode" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-control" />
+                  <Label text="Material 风格" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                  <CheckBox fx:id="chkMaterial" text="启用 Material 阴影与圆角增强" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                  <Label text="主色" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <ColorPicker fx:id="cpPrimary" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="强调色" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <ColorPicker fx:id="cpAccent" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                  <Label text="背景色" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <ColorPicker fx:id="cpBackground" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="卡片/面板色" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                  <ColorPicker fx:id="cpSurface" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                  <Label text="UI 缩放" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                  <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                     <children>
+                        <Spinner fx:id="spUiScale" prefWidth="100.0" />
+                        <Label styleClass="manage-subtitle" text="0=自动 HiDPI，1.0~2.5 手动（重启生效）" />
+                     </children>
+                  </HBox>
+               </children>
+            </GridPane>
+            <Label fx:id="lblHint" styleClass="manage-subtitle" text="自定义模式下可调整主色/强调色/背景/面板色；配置保存在用户目录 ~/.javafx-boot-scaffold/theme.json" wrapText="true" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

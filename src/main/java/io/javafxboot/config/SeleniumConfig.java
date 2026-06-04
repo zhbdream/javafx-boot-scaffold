@@ -11,10 +11,11 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 /**
  * Selenium 配置类
@@ -26,8 +27,14 @@ import java.util.concurrent.TimeUnit;
 @Data
 @Configuration
 @ConfigurationProperties(prefix = "selenium")
+@ConditionalOnProperty(prefix = "selenium", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class SeleniumConfig {
     
+    /**
+     * 是否启用 Selenium（false 时不创建 WebDriver，减少启动开销）
+     */
+    private Boolean enabled = true;
+
     /**
      * 浏览器类型: chrome, firefox, edge
      */
@@ -126,8 +133,8 @@ public class SeleniumConfig {
         }
         
         // 设置超时时间
-        driver.manage().timeouts().implicitlyWait(implicitWait, TimeUnit.SECONDS);
-        driver.manage().timeouts().pageLoadTimeout(pageLoadTimeout, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(implicitWait));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(pageLoadTimeout));
         
         // 最大化窗口（如果不是无头模式）
         if (!headless) {

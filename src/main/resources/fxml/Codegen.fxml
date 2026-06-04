@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="768.0" prefWidth="1024.0" styleClass="manage-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.CodegenCtrl">
+   <top>
+      <VBox spacing="0.0">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="breadcrumb" text="开发工具 / 代码生成器" />
+            <VBox spacing="14.0" styleClass="manage-toolbar">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="manage-title" text="代码生成器" />
+                        <Label styleClass="manage-subtitle" text="选择数据表，一键生成 Entity / Mapper / Service / FXML 全套代码" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onRefreshTables" text="刷新表列表" styleClass="btn btn-info" />
+                        <Button mnemonicParsing="false" onAction="#onPreview" text="预览" styleClass="btn btn-default" />
+                        <Button mnemonicParsing="false" onAction="#onGenerate" text="⚡ 生成代码" styleClass="btn btn-success" />
+                        <Button mnemonicParsing="false" onAction="#onIntegrationWizard" text="集成向导" styleClass="btn btn-default" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onBack" text="← 返回主页" styleClass="btn btn-default" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+         <padding>
+            <Insets bottom="16.0" left="20.0" right="20.0" top="0.0" />
+         </padding>
+         <children>
+            <VBox prefWidth="220.0" spacing="8.0">
+               <children>
+                  <Label styleClass="section-label" text="数据表" />
+                  <ListView fx:id="lstTables" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+            <VBox HBox.hgrow="ALWAYS" spacing="12.0">
+               <children>
+                  <Label fx:id="lblPreview" styleClass="manage-subtitle" text="请选择左侧数据表" />
+                  <TableView fx:id="tblColumns" prefHeight="220.0">
+                     <columns>
+                        <TableColumn fx:id="colName" prefWidth="120.0" text="字段" />
+                        <TableColumn fx:id="colType" prefWidth="100.0" text="DB类型" />
+                        <TableColumn fx:id="colJavaType" prefWidth="100.0" text="Java类型" />
+                        <TableColumn fx:id="colComment" prefWidth="160.0" text="注释" />
+                     </columns>
+                  </TableView>
+                  <GridPane hgap="12.0" vgap="10.0">
+                     <columnConstraints>
+                        <ColumnConstraints prefWidth="100.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <children>
+                        <Label text="作者" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtAuthor" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-control" />
+                        <Label text="模块名称" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtModuleName" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-control" />
+                        <Label text="输出目录" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                           <children>
+                              <TextField fx:id="txtOutputPath" HBox.hgrow="ALWAYS" styleClass="form-control" />
+                              <Button mnemonicParsing="false" onAction="#onBrowseOutput" text="浏览" styleClass="btn btn-default" />
+                           </children>
+                        </HBox>
+                        <CheckBox fx:id="chkWriteToSrc" text="直接写入 src/main（否则输出到 generated/）" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <CheckBox fx:id="chkAutoRegister" text="自动注册权限到数据库（菜单仍需集成向导步骤）" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                     </children>
+                  </GridPane>
+                  <Label styleClass="section-label" text="生成日志" />
+                  <TextArea fx:id="txtLog" prefRowCount="6" wrapText="true" VBox.vgrow="ALWAYS" editable="false" styleClass="form-control" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

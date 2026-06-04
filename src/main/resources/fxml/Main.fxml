@@ -1,47 +1,141 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="rootPane" prefHeight="768.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.MainCtrl">
+<BorderPane fx:id="rootPane" prefHeight="768.0" prefWidth="1024.0" styleClass="app-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.MainCtrl">
    <top>
-      <MenuBar>
-         <menus>
-            <Menu mnemonicParsing="false" text="系统管理">
-               <items>
-                  <MenuItem mnemonicParsing="false" onAction="#onUserManageClick" text="用户管理" />
-                  <MenuItem mnemonicParsing="false" onAction="#onRoleManageClick" text="角色管理" />
-                  <MenuItem mnemonicParsing="false" onAction="#onPermissionManageClick" text="权限管理" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#onLogoutClick" text="退出登录" />
-               </items>
-            </Menu>
-            <Menu mnemonicParsing="false" text="Selenium工具">
-               <items>
-                  <MenuItem mnemonicParsing="false" onAction="#onSeleniumRunClick" text="运行脚本" />
-                  <MenuItem mnemonicParsing="false" onAction="#onSeleniumTestClick" text="测试示例" />
-               </items>
-            </Menu>
-            <Menu mnemonicParsing="false" text="帮助">
-               <items>
-                  <MenuItem mnemonicParsing="false" text="关于" />
-               </items>
-            </Menu>
-         </menus>
-      </MenuBar>
+      <VBox styleClass="app-header">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="app-header-top">
+               <children>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label styleClass="app-brand" text="⚡ 系统管理平台" />
+                        <Label styleClass="app-brand-sub" text="JavaFX Boot Scaffold" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnThemeToggle" mnemonicParsing="false" onAction="#onThemeToggleClick" text="☀ 亮色" styleClass="btn btn-default" />
+                  <Button fx:id="btnThemeSettings" mnemonicParsing="false" onAction="#onThemeSettingsClick" text="🎨 主题" styleClass="btn btn-default" />
+                  <Label fx:id="lblUserInfo" styleClass="user-badge" text="当前用户：未登录" />
+               </children>
+            </HBox>
+            <MenuBar>
+               <menus>
+                  <Menu mnemonicParsing="false" text="系统管理">
+                     <items>
+                        <MenuItem fx:id="menuUserManage" mnemonicParsing="false" onAction="#onUserManageClick" text="用户管理" />
+                        <MenuItem fx:id="menuRoleManage" mnemonicParsing="false" onAction="#onRoleManageClick" text="角色管理" />
+                        <MenuItem fx:id="menuPermissionManage" mnemonicParsing="false" onAction="#onPermissionManageClick" text="权限管理" />
+                        <MenuItem fx:id="menuOperateLog" mnemonicParsing="false" onAction="#onOperateLogClick" text="操作日志" />
+                        <SeparatorMenuItem mnemonicParsing="false" />
+                        <MenuItem mnemonicParsing="false" onAction="#onLogoutClick" text="退出登录" />
+                     </items>
+                  </Menu>
+                  <Menu fx:id="menuDevTools" mnemonicParsing="false" text="开发工具">
+                     <items>
+                        <MenuItem fx:id="menuCodegen" mnemonicParsing="false" onAction="#onCodegenClick" text="代码生成器" />
+                        <MenuItem fx:id="menuDbBrowser" mnemonicParsing="false" onAction="#onDbBrowserClick" text="数据库浏览器" />
+                     </items>
+                  </Menu>
+                  <Menu fx:id="menuToolbox" mnemonicParsing="false" text="工具箱">
+                     <items>
+                        <MenuItem fx:id="menuToolboxOpen" mnemonicParsing="false" onAction="#onToolboxClick" text="打开工具箱" />
+                     </items>
+                  </Menu>
+                  <Menu fx:id="menuSelenium" mnemonicParsing="false" text="Selenium工具">
+                     <items>
+                        <MenuItem fx:id="menuSeleniumRun" mnemonicParsing="false" onAction="#onSeleniumRunClick" text="运行脚本" />
+                        <MenuItem fx:id="menuSeleniumTest" mnemonicParsing="false" onAction="#onSeleniumTestClick" text="测试示例" />
+                     </items>
+                  </Menu>
+                  <Menu mnemonicParsing="false" text="帮助">
+                     <items>
+                        <MenuItem mnemonicParsing="false" onAction="#onThemeSettingsClick" text="主题与外观" />
+                        <MenuItem mnemonicParsing="false" onAction="#onAboutClick" text="关于" />
+                     </items>
+                  </Menu>
+               </menus>
+            </MenuBar>
+         </children>
+      </VBox>
    </top>
    <center>
-      <VBox spacing="20.0" style="-fx-padding: 20;">
+      <VBox spacing="24.0" styleClass="dashboard">
          <children>
-            <Label text="欢迎使用系统管理平台" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
-            <Label fx:id="lblUserInfo" text="当前用户：未登录" />
-            <Separator />
-            <HBox spacing="10.0">
+            <VBox spacing="8.0" styleClass="dashboard-hero">
                <children>
-                  <Button fx:id="btnAlert" mnemonicParsing="false" onAction="#onBtnAlertClick" text="提示框" styleClass="btn btn-info" />
+                  <Label styleClass="dashboard-hero-title" text="欢迎回来 👋" />
+                  <Label fx:id="lblWelcome" styleClass="dashboard-hero-desc" text="一站式桌面管理控制台，权限、自动化、日志一应俱全" />
+               </children>
+            </VBox>
+
+            <Label styleClass="section-label" text="快捷入口" />
+            <HBox spacing="16.0" styleClass="action-cards">
+               <children>
+                  <VBox fx:id="cardUserManage" alignment="CENTER_LEFT" onMouseClicked="#onUserManageCardClick" spacing="6.0" styleClass="action-card card-accent-info">
+                     <children>
+                        <Label styleClass="action-card-icon" text="👤" />
+                        <Label styleClass="action-card-title" text="用户管理" />
+                        <Label styleClass="action-card-desc" text="增删改查 · 角色分配" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="cardOperateLog" alignment="CENTER_LEFT" onMouseClicked="#onOperateLogCardClick" spacing="6.0" styleClass="action-card card-accent-purple">
+                     <children>
+                        <Label styleClass="action-card-icon" text="📋" />
+                        <Label styleClass="action-card-title" text="操作日志" />
+                        <Label styleClass="action-card-desc" text="查询 · 筛选 · 导出" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="cardSelenium" alignment="CENTER_LEFT" onMouseClicked="#onSeleniumTestCardClick" spacing="6.0" styleClass="action-card card-accent-warning">
+                     <children>
+                        <Label styleClass="action-card-icon" text="🤖" />
+                        <Label styleClass="action-card-title" text="Selenium" />
+                        <Label styleClass="action-card-desc" text="浏览器自动化测试" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="cardFileTool" alignment="CENTER_LEFT" onMouseClicked="#onChooseFileCardClick" spacing="6.0" styleClass="action-card card-accent-success">
+                     <children>
+                        <Label styleClass="action-card-icon" text="📁" />
+                        <Label styleClass="action-card-title" text="文件工具" />
+                        <Label styleClass="action-card-desc" text="选择本地文件" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="cardDbBrowser" alignment="CENTER_LEFT" onMouseClicked="#onDbBrowserCardClick" spacing="6.0" styleClass="action-card card-accent-info">
+                     <children>
+                        <Label styleClass="action-card-icon" text="🗄" />
+                        <Label styleClass="action-card-title" text="数据库浏览器" />
+                        <Label styleClass="action-card-desc" text="查表 · CRUD · 统计" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="cardToolbox" alignment="CENTER_LEFT" onMouseClicked="#onToolboxCardClick" spacing="6.0" styleClass="action-card card-accent-purple">
+                     <children>
+                        <Label styleClass="action-card-icon" text="🧰" />
+                        <Label styleClass="action-card-title" text="工具箱" />
+                        <Label styleClass="action-card-desc" text="JSON · API · 编码 · 二维码" />
+                     </children>
+                  </VBox>
+                  <VBox fx:id="cardTheme" alignment="CENTER_LEFT" onMouseClicked="#onThemeCardClick" spacing="6.0" styleClass="action-card card-accent-warning">
+                     <children>
+                        <Label styleClass="action-card-icon" text="🎨" />
+                        <Label styleClass="action-card-title" text="主题与外观" />
+                        <Label styleClass="action-card-desc" text="亮/暗切换 · 自定义配色" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <Label styleClass="section-label" text="常用操作" />
+            <HBox spacing="12.0" styleClass="quick-actions">
+               <children>
+                  <Button fx:id="btnAlert" mnemonicParsing="false" onAction="#onBtnAlertClick" text="系统时间" styleClass="btn btn-info" />
+                  <Button fx:id="btnOperateLog" mnemonicParsing="false" onAction="#onOperateLogClick" text="操作日志" styleClass="btn btn-primary" />
                   <Button fx:id="btnChooseFile" mnemonicParsing="false" onAction="#onBtnChooseFileClick" text="选择文件" styleClass="btn btn-success" />
-                  <Button fx:id="btnSeleniumTest" mnemonicParsing="false" onAction="#onSeleniumTestClick" text="Selenium测试" styleClass="btn btn-warning" />
+                  <Button fx:id="btnSeleniumTest" mnemonicParsing="false" onAction="#onSeleniumTestClick" text="Selenium 测试" styleClass="btn btn-warning" />
+                  <Button mnemonicParsing="false" onAction="#onThemeToggleClick" text="切换亮/暗" styleClass="btn btn-default" />
+                  <Button mnemonicParsing="false" onAction="#onThemeSettingsClick" text="主题设置" styleClass="btn btn-default" />
                </children>
             </HBox>
          </children>

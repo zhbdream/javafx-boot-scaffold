@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="768.0" prefWidth="1024.0" styleClass="manage-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.RoleManageCtrl">
+   <top>
+      <VBox spacing="0.0">
+         <padding>
+            <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="breadcrumb" text="系统管理 / 角色管理" />
+            <VBox spacing="14.0" styleClass="manage-toolbar">
+               <children>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label styleClass="manage-title" text="角色管理" />
+                        <Label styleClass="manage-subtitle" text="管理系统角色与权限分配" />
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onAdd" text="＋ 新增" styleClass="btn btn-success" />
+                        <Button mnemonicParsing="false" onAction="#onEdit" text="编辑" styleClass="btn btn-warning" />
+                        <Button mnemonicParsing="false" onAction="#onAssignPermissions" text="分配权限" styleClass="btn btn-primary" />
+                        <Button mnemonicParsing="false" onAction="#onToggleStatus" text="启用/禁用" styleClass="btn btn-default" />
+                        <Button mnemonicParsing="false" onAction="#onDelete" text="删除" styleClass="btn btn-default" />
+                        <Button mnemonicParsing="false" onAction="#onRefresh" text="刷新" styleClass="btn btn-info" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#onBack" text="← 返回主页" styleClass="btn btn-default" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox styleClass="manage-table-wrap">
+         <children>
+            <TableView fx:id="tblRoles" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colRoleCode" prefWidth="150.0" text="角色编码" />
+                  <TableColumn fx:id="colRoleName" prefWidth="150.0" text="角色名称" />
+                  <TableColumn fx:id="colDescription" prefWidth="300.0" text="描述" />
+                  <TableColumn fx:id="colStatus" prefWidth="80.0" text="状态" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

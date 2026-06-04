@@ -1,6 +1,8 @@
 package io.javafxboot;
 
 import io.javafxboot.config.AppConfig;
+import io.javafxboot.config.UserContext;
+import io.javafxboot.config.theme.ThemeManager;
 import io.javafxboot.util.ConfigReader;
 import io.javafxboot.util.MySplashScreen;
 import io.javafxboot.view.LoginView;
@@ -13,6 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.context.ConfigurableApplicationContext;
 
 import java.util.Collection;
@@ -20,9 +23,11 @@ import java.util.Collections;
 
 @Slf4j
 @SpringBootApplication
+@ConfigurationPropertiesScan("io.javafxboot.config")
 public class Application extends AbstractJavaFxApplicationSupport implements ApplicationRunner {
     
     public static void main(String[] args) {
+        ThemeManager.initHiDpiBeforeLaunch();
         // SpringApplication.run(Application.class, args);
         // 根据配置文件决定启动登录界面还是主界面
         boolean enableAuth = ConfigReader.isAuthEnabled();
@@ -46,11 +51,8 @@ public class Application extends AbstractJavaFxApplicationSupport implements App
      * @throws Exception
      */
     @Override
-    public void run(ApplicationArguments args) throws Exception {
-        log.info("ApplicationRunner.run...");
-        // TODO: 显示启动首屏时加载自定义资源...
-        // 假装加载资源1s
-        Thread.sleep(1000);
+    public void run(ApplicationArguments args) {
+        log.info("Application 初始化完成");
     }
 
     @Override
@@ -88,13 +90,14 @@ public class Application extends AbstractJavaFxApplicationSupport implements App
             io.javafxboot.entity.User guestUser = new io.javafxboot.entity.User();
             guestUser.setUsername("guest");
             guestUser.setNickname("游客");
-            io.javafxboot.ctrl.LoginCtrl.setGuestUser(guestUser);
+            ctx.getBean(UserContext.class).setGuestUser(guestUser);
         }
         
-        // 加载自定义 Bootstrap 风格样式表
+        // 应用主题系统
+        ThemeManager themeManager = ctx.getBean(ThemeManager.class);
         if (stage.getScene() != null) {
-            stage.getScene().getStylesheets().add(getClass().getResource("/css/bootstrap-style.css").toExternalForm());
-            log.info("Bootstrap 风格样式表已加载");
+            themeManager.applyToScene(stage.getScene());
+            log.info("主题系统已加载: mode={}", themeManager.getPreferences().getMode());
         }
         // 在非JavaFX应用程序主线程上运行指定的Runnable
 //        Platform.runLater(() -> {

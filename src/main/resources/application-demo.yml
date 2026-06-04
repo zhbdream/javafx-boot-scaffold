@@ -1,0 +1,20 @@
+# Demo 模式：使用 H2 内存数据库，无需安装 MySQL
+# 启动方式：VM options 添加 -Dspring.profiles.active=demo
+# 或在 IDEA Run Configuration 中设置 Active profiles 为 demo
+
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:javafx_boot;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema-h2.sql
+
+selenium:
+  enabled: false
+
+app:
+  init-default-admin: true

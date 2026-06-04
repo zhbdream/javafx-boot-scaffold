@@ -1,0 +1,141 @@
+@import url("bootstrap-style.css");
+
+.app-dialog {
+    -fx-background-color: #151d2e;
+    -fx-border-color: #4338ca;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0, 0, 8);
+}
+
+.app-dialog > *.button-bar > *.container {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 20 14 20;
+}
+
+.app-dialog .header-panel {
+    -fx-background-color: #0f172a;
+    -fx-padding: 18 22 14 22;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-dialog .header-panel .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.dialog-form-root {
+    -fx-background-color: #151d2e;
+    -fx-border-color: #4338ca;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 24, 0, 0, 8);
+    -fx-min-width: 420;
+}
+
+.dialog-form-header {
+    -fx-background-color: #0f172a;
+    -fx-padding: 18 22 14 22;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.dialog-form-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-form-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+.dialog-form-body {
+    -fx-padding: 20 22 8 22;
+    -fx-spacing: 14;
+}
+
+.dialog-field-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.dialog-form-body .text-field,
+.dialog-form-body .password-field {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #64748b;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-pref-height: 38;
+}
+
+.dialog-form-body .text-field:focused,
+.dialog-form-body .password-field:focused {
+    -fx-border-color: #22d3ee;
+}
+
+.dialog-form-body .text-field:disabled {
+    -fx-opacity: 0.7;
+    -fx-background-color: #1e293b;
+}
+
+.dialog-form-footer {
+    -fx-background-color: #0f172a;
+    -fx-padding: 14 22 18 22;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+    -fx-spacing: 12;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.dialog-form-footer .button.btn-primary {
+    -fx-min-width: 88;
+}
+
+.dialog-form-footer .button.btn-default {
+    -fx-min-width: 88;
+}
+
+.dialog-alert-text {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 14px;
+}
+
+.app-dialog .content.label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+    -fx-padding: 20 22 20 22;
+}
+
+.dialog-checkbox-list .check-box {
+    -fx-text-fill: #e2e8f0;
+}
+
+.dialog-checkbox-list .check-box .box {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #475569;
+}
+
+.dialog-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.dialog-scroll-pane > .viewport {
+    -fx-background-color: #0f172a;
+}

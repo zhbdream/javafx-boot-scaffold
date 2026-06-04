@@ -4,6 +4,9 @@ javafx:
   stage:
     width: 1024
     height: 768
+  login:
+    width: 480
+    height: 560
 #    style: DECORATED  # javafx.stage.StageStyle [DECORATED, UNDECORATED, TRANSPARENT, UTILITY, UNIFIED]
 #    resizable: false
 
@@ -31,7 +34,6 @@ spring:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     db-config:
       id-type: auto
@@ -42,6 +44,8 @@ mybatis-plus:
 
 # ========== Selenium 配置 ==========
 selenium:
+  # 是否启用 Selenium（false 可加快启动，且不下载浏览器驱动）
+  enabled: true
   # 浏览器类型: chrome, firefox, edge
   browser-type: chrome
   # 是否无头模式（后台运行，不显示浏览器窗口）
@@ -57,9 +61,22 @@ selenium:
 
 # ========== 应用配置 ==========
 app:
-  # JWT Token 密钥
-  jwt-secret: qW5jb2RlZFN0cmluZ09mNDJDaGFyU2VjdXJpdHlLZXlGb3JIUzI1Ng==
-  # Token 过期时间（小时）
-  jwt-expiration: 24
   # 是否启用登录验证（true-需要登录，false-跳过登录直接进入主界面）
-  enable-auth: false
+  enable-auth: true
+  # 启动时自动修复 admin 默认密码（生产环境建议设为 false）
+  init-default-admin: true
+  # 启动时补全 OPERATE_LOG 等缺失权限（旧库升级用）
+  init-rbac-data: true
+  login:
+    max-attempts: 5
+    lock-minutes: 15
+  session:
+    timeout-minutes: 120
+  theme:
+    mode: dark  # 默认暗色；切换主题后会写入 ~/.javafx-boot-scaffold/theme.json
+    material-style: true
+    primary-color: "#0891b2"
+    accent-color: "#6366f1"
+    background-color: "#0b1120"
+    surface-color: "#151d2e"
+    ui-scale: 0

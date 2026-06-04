@@ -3,41 +3,46 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.LoginCtrl">
+<AnchorPane fx:id="rootPane" prefHeight="520.0" prefWidth="480.0" styleClass="login-root" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.javafxboot.ctrl.LoginCtrl">
    <children>
-      <VBox alignment="CENTER" layoutX="50.0" layoutY="50.0" spacing="20.0" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="50.0">
+      <VBox alignment="CENTER" spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label text="系统登录" textAlignment="CENTER" styleClass="h1">
-               <font>
-                  <Font name="System Bold" size="24.0" />
-               </font>
-            </Label>
-            
-            <VBox spacing="15.0" styleClass="form-group">
+            <VBox alignment="CENTER" spacing="18.0" styleClass="login-card">
                <children>
-                  <Label text="用户名：" />
-                  <TextField fx:id="txtUsername" promptText="请输入用户名" styleClass="form-control" />
-                  
-                  <Label text="密码：" />
-                  <PasswordField fx:id="txtPassword" promptText="请输入密码" styleClass="form-control" />
-                  
-                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <Label styleClass="login-badge" text="⚡" />
+                  <VBox alignment="CENTER" spacing="4.0">
                      <children>
-                        <CheckBox fx:id="chkRemember" text="记住我" />
-                        <Region HBox.hgrow="ALWAYS" />
-                        <Hyperlink fx:id="linkForgot" text="忘记密码？" />
+                        <Label styleClass="login-title" text="系统管理平台" />
+                        <Label styleClass="login-subtitle" text="JavaFX Boot Scaffold · 安全登录" />
                      </children>
-                  </HBox>
-                  
-                  <Button fx:id="btnLogin" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="40.0" prefWidth="400.0" text="登录" styleClass="btn btn-primary btn-lg" />
-                  
-                  <Label fx:id="lblMessage" textFill="#ff0000" visible="false" />
+                  </VBox>
+
+                  <VBox spacing="12.0" styleClass="login-form form-group">
+                     <children>
+                        <Label text="用户名" />
+                        <TextField fx:id="txtUsername" promptText="请输入用户名" styleClass="form-control" />
+                        <Label text="密码" />
+                        <PasswordField fx:id="txtPassword" promptText="请输入密码" styleClass="form-control" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <CheckBox fx:id="chkRemember" text="记住我" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Hyperlink fx:id="linkForgot" text="忘记密码？" />
+                           </children>
+                        </HBox>
+                        <Button fx:id="btnLogin" maxWidth="Infinity" mnemonicParsing="false" onAction="#onLoginClick" prefHeight="44.0" text="登 录" styleClass="btn btn-primary btn-lg" />
+                        <Label fx:id="lblMessage" managed="false" visible="false" />
+                     </children>
+                  </VBox>
+
+                  <Label styleClass="login-footer" text="© 2026 JavaFX Boot Scaffold" />
                </children>
             </VBox>
          </children>
+         <padding>
+            <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+         </padding>
       </VBox>
    </children>
 </AnchorPane>
-

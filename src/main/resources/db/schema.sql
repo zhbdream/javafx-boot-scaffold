@@ -84,8 +84,9 @@ CREATE TABLE `sys_role_permission` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='角色权限关联表';
 
 -- ========== 初始化数据 ==========
--- 默认管理员用户（密码：admin123，使用BCrypt加密）
--- 注意：如果登录失败，请运行 PasswordGenerator.main() 重新生成密码哈希值
+-- 默认管理员用户（密码：admin123）
+-- schema 中为占位哈希；首次启动时 DefaultAdminInitializer 会自动重置为有效 BCrypt 哈希
+-- 也可手动运行 io.javafxboot.util.PasswordGenerator 生成后 UPDATE
 INSERT INTO `sys_user` (`username`, `password`, `nickname`, `email`, `status`) VALUES
 ('admin', '$2a$10$rKqJ5qJ5qJ5qJ5qJ5qJ5uO5qJ5qJ5qJ5qJ5qJ5qJ5qJ5qJ5qJ5qJ5q', '系统管理员', 'admin@example.com', 1);
 
@@ -100,8 +101,12 @@ INSERT INTO `sys_permission` (`permission_code`, `permission_name`, `permission_
 ('USER_MANAGE', '用户管理', 'MENU', 1, '/system/user', 'user', 1, 1),
 ('ROLE_MANAGE', '角色管理', 'MENU', 1, '/system/role', 'role', 2, 1),
 ('PERMISSION_MANAGE', '权限管理', 'MENU', 1, '/system/permission', 'permission', 3, 1),
-('SELENIUM', 'Selenium工具', 'MENU', 0, '/selenium', 'selenium', 2, 1),
-('SELENIUM_RUN', '运行脚本', 'BUTTON', 5, '/selenium/run', NULL, 1, 1);
+('OPERATE_LOG', '操作日志', 'MENU', 1, '/system/log', 'log', 4, 1),
+('CODE_GEN', '代码生成', 'MENU', 1, '/devtools/codegen', 'codegen', 5, 1),
+('DB_BROWSER', '数据库浏览器', 'MENU', 1, '/devtools/db-browser', 'database', 6, 1),
+('TOOLBOX', '工具箱', 'MENU', 0, '/toolbox', 'toolbox', 3, 1),
+('SELENIUM', 'Selenium工具', 'MENU', 0, '/selenium', 'selenium', 4, 1),
+('SELENIUM_RUN', '运行脚本', 'BUTTON', 9, '/selenium/run', NULL, 1, 1);
 
 -- 管理员拥有所有角色
 INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES
@@ -109,7 +114,7 @@ INSERT INTO `sys_user_role` (`user_id`, `role_id`) VALUES
 
 -- 管理员角色拥有所有权限
 INSERT INTO `sys_role_permission` (`role_id`, `permission_id`) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6);
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 10);
 
 -- ========== 操作日志表 ==========
 DROP TABLE IF EXISTS `sys_operate_log`;
